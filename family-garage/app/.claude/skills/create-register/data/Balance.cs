@@ -57,6 +57,6 @@ public sealed partial class {{Name}}Register : BalanceRegister<{{Name}}Movement,
 //       public async ValueTask OnUnsubmitAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
 //           await registers.GetWriter<IBalanceRegisterWriter<{{Name}}Movement, {{Name}}Balance>>().UnpostAsync(entity.Id, cancellationToken);
 //
-//       public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-//           new(registers.GetWriter<IBalanceRegisterWriter<{{Name}}Movement, {{Name}}Balance>>().DeleteAsync(id, cancellationToken));
+//       public ValueTask OnDeleteAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+//           new(registers.GetWriter<IBalanceRegisterWriter<{{Name}}Movement, {{Name}}Balance>>().DeleteAsync(entity.Id, cancellationToken));
 //   }

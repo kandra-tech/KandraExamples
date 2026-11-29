@@ -61,8 +61,8 @@ public class TransferBehavior(ISimpleNumberingSystem numbering) : IDocumentBehav
     public async ValueTask OnUnsubmitAsync(Transfer entity, ISubmitScope registers, CancellationToken cancellationToken) =>
         await registers.GetWriter<IBalanceRegisterWriter<AccountBalanceMovement, AccountBalancesBalance>>().UnpostAsync(entity.Id, cancellationToken);
 
-    public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-        new(registers.GetWriter<IBalanceRegisterWriter<AccountBalanceMovement, AccountBalancesBalance>>().DeleteAsync(id, cancellationToken));
+    public ValueTask OnDeleteAsync(Transfer entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+        new(registers.GetWriter<IBalanceRegisterWriter<AccountBalanceMovement, AccountBalancesBalance>>().DeleteAsync(entity.Id, cancellationToken));
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(Transfer entity, ExportFormat format, string? layoutTag,
         ILookupRepository lookup, IPrintRendererResolver renderer, IStringLocalizer localizer, TimeZoneInfo? timeZone,

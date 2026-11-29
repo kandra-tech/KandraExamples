@@ -46,8 +46,8 @@ public class SetExchangeRatesBehavior(ISimpleNumberingSystem numbering) : IDocum
     public async ValueTask OnUnsubmitAsync(SetExchangeRates entity, ISubmitScope registers, CancellationToken cancellationToken) =>
         await registers.GetWriter<IDocumentInfoRegisterWriter<ExchangeRatesRecord>>().UnpostAsync(entity.Id, cancellationToken);
 
-    public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-        new(registers.GetWriter<IDocumentInfoRegisterWriter<ExchangeRatesRecord>>().DeleteAsync(id, cancellationToken));
+    public ValueTask OnDeleteAsync(SetExchangeRates entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+        new(registers.GetWriter<IDocumentInfoRegisterWriter<ExchangeRatesRecord>>().DeleteAsync(entity.Id, cancellationToken));
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(SetExchangeRates entity, ExportFormat format, string? layoutTag,
         ILookupRepository lookup, IPrintRendererResolver renderer, IStringLocalizer localizer, TimeZoneInfo? timeZone,

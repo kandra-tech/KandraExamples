@@ -112,10 +112,10 @@ public class PaymentBehavior(
         await writer.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Payment entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var writer = registers.GetWriter<IBalanceRegisterWriter<SettlementMovement, SettlementBalance>>();
-        await writer.DeleteAsync(id, cancellationToken);
+        await writer.DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(Payment entity, ExportFormat format, string? layoutTag,

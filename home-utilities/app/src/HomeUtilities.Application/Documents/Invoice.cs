@@ -149,13 +149,13 @@ public class InvoiceBehavior(
         await costsWriter.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Invoice entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var settlementsWriter = registers.GetWriter<IBalanceRegisterWriter<SettlementMovement, SettlementBalance>>();
-        await settlementsWriter.DeleteAsync(id, cancellationToken);
+        await settlementsWriter.DeleteAsync(entity.Id, cancellationToken);
 
         var costsWriter = registers.GetWriter<ITurnoverRegisterWriter<UtilityCostMovement>>();
-        await costsWriter.DeleteAsync(id, cancellationToken);
+        await costsWriter.DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(Invoice entity, ExportFormat format, string? layoutTag,

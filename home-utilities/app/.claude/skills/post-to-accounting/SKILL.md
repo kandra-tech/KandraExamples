@@ -121,8 +121,8 @@ public async ValueTask OnUnsubmitAsync(GoodsReceipt entity, ISubmitScope registe
     // ... plus register UnpostAsync if this document also writes registers ...
     await registers.GetPostingService().UnpostAsync(entity.Id, cancellationToken);
 
-public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-    await registers.GetPostingService().UnpostAsync(id, cancellationToken);
+public async ValueTask OnDeleteAsync(GoodsReceipt entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+    await registers.GetPostingService().UnpostAsync(entity.Id, cancellationToken);
 ```
 
 `PostAsync`/`UnpostAsync` never call `SaveChangesAsync` themselves — same convention as register writers, the

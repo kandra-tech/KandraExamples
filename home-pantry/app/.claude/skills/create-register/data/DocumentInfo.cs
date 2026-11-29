@@ -49,6 +49,6 @@ public sealed partial class {{Name}}Register : DocumentInfoRegister<{{Name}}Reco
 //       public ValueTask OnUnsubmitAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
 //           new(registers.GetWriter<IDocumentInfoRegisterWriter<{{Name}}Record>>().UnpostAsync(entity.Id, cancellationToken));
 //
-//       public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-//           new(registers.GetWriter<IDocumentInfoRegisterWriter<{{Name}}Record>>().DeleteAsync(id, cancellationToken));
+//       public ValueTask OnDeleteAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+//           new(registers.GetWriter<IDocumentInfoRegisterWriter<{{Name}}Record>>().DeleteAsync(entity.Id, cancellationToken));
 //   }

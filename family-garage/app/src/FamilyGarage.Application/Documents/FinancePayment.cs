@@ -115,10 +115,10 @@ public class FinancePaymentBehavior(
         await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(FinancePayment entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
-        await registers.GetWriter<IBalanceRegisterWriter<FinanceDebtMovement, FinanceDebtBalance>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(id, cancellationToken);
+        await registers.GetWriter<IBalanceRegisterWriter<FinanceDebtMovement, FinanceDebtBalance>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(

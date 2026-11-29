@@ -32,9 +32,9 @@ public sealed class EquipmentBehavior(ISimpleNumberingSystem numbering, IBlobSer
         await blobService.SyncEntityReferencesAsync(entity.Id, Equipment.TypeId, blobIds, cancellationToken, entity.Code);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Equipment entity, CancellationToken cancellationToken)
     {
-        await blobService.DetachAllForEntityAsync(id, Equipment.TypeId, cancellationToken);
+        await blobService.DetachAllForEntityAsync(entity.Id, Equipment.TypeId, cancellationToken);
     }
 }
 

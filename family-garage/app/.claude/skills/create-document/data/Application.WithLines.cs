@@ -86,8 +86,8 @@ public class {{Name}}Behavior(ISimpleNumberingSystem numbering) : IDocumentBehav
 
     // Handles "delete an already-unposted document" — the engine blocks deleting a still-posted
     // (IsActive) document until it's unsubmitted first, so this only ever runs post-unsubmit.
-    // public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-    //     new(registers.GetWriter<IBalanceRegisterWriter<SomeMovementType, SomeBalanceType>>().DeleteAsync(id, cancellationToken));
+    // public ValueTask OnDeleteAsync({{Name}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+    //     new(registers.GetWriter<IBalanceRegisterWriter<SomeMovementType, SomeBalanceType>>().DeleteAsync(entity.Id, cancellationToken));
 
     // Only meaningful if the Dto carries [SupportedPrintForm] (create-print-form skill) — leave
     // undeclared/default otherwise, don't stub this out speculatively. Build the print form from the saved entity

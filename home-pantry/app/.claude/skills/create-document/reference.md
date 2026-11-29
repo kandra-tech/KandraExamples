@@ -332,7 +332,7 @@ public interface IDocumentBehavior<TEntity> where TEntity : class, IDocumentEnti
 
     ValueTask OnUnsubmitAsync(TEntity entity, ISubmitScope registers, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
-    ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+    ValueTask OnDeleteAsync(TEntity entity, ISubmitScope registers, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
     ValueTask<PrintRenderOutput?> OnPrintAsync(TEntity entity, ExportFormat format, string? layoutTag, ILookupRepository lookup, IPrintRendererResolver renderer, IStringLocalizer localizer, TimeZoneInfo? timeZone, CancellationToken cancellationToken) =>
         new((PrintRenderOutput?)null);
@@ -357,7 +357,9 @@ actually needs, same "no-op is valid, the class+attribute must still exist" rule
   `OnUnsubmitAsync` should exactly reverse `OnSubmitAsync` (usually just `UnpostAsync`, which the register
   engine implements as movement negation, and `IPostingService.UnpostAsync`). `OnDeleteAsync` handles "delete an
   already-unposted document" — the engine blocks deleting a still-posted (`IsActive`) document until it's
-  unsubmitted first.
+  unsubmitted first. Its `entity` is the stored row with its lines loaded (as the form loads it), tracked; a
+  change the hook makes to it (clearing a unique key, say) is saved together with the delete, so never read the
+  row again. It runs only for a real delete: not for an unknown id and not for a document that is already deleted.
 - **`OnPrintAsync`** — only meaningful if the Dto carries `[SupportedPrintForm]` (see `create-print-form`); the
   default "no print form" `null` return is correct for any document that doesn't print. Display names for
   header/line FKs (Counterparty, Warehouse, Item, ...) are resolved through `ILookupRepository`, not the

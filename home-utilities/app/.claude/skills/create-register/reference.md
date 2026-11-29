@@ -399,8 +399,8 @@ public async ValueTask OnSubmitAsync({Doc} entity, bool isInsert, ISubmitScope r
 public async ValueTask OnUnsubmitAsync({Doc} entity, ISubmitScope registers, CancellationToken ct) =>
     await registers.GetWriter<IBalanceRegisterWriter<{Name}Movement, {Name}Balance>>().UnpostAsync(entity.Id, ct);
 
-public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken ct) =>
-    new(registers.GetWriter<IBalanceRegisterWriter<{Name}Movement, {Name}Balance>>().DeleteAsync(id, ct));
+public ValueTask OnDeleteAsync({Doc} entity, ISubmitScope registers, CancellationToken ct) =>
+    new(registers.GetWriter<IBalanceRegisterWriter<{Name}Movement, {Name}Balance>>().DeleteAsync(entity.Id, ct));
 ```
 
 This code lives in the **document's own Behavior file** (`{Config}.Application/Documents/{Doc}.cs`), not a new
@@ -543,7 +543,7 @@ Posted from two document Behaviors, both `[RegisterTransactions(typeof(Inventory
   needed once costing entered the picture).
 
 Both call `registers.GetWriter<IBalanceRegisterWriter<InventoryMovement, InventoryBalance>>()` and
-`.PostAsync(entity.Id, entity.Date, movements, ct)`/`.UnpostAsync(entity.Id, ct)`/`.DeleteAsync(id, ct)`.
+`.PostAsync(entity.Id, entity.Date, movements, ct)`/`.UnpostAsync(entity.Id, ct)`/`.DeleteAsync(entity.Id, ct)`.
 
 ### Document-bound Info: `ExchangeRatesRegister`
 
@@ -568,7 +568,7 @@ var ratesWriter = registers.GetWriter<IDocumentInfoRegisterWriter<ExchangeRateRe
 await ratesWriter.PostAsync(entity.Id, entity.Date, records, cancellationToken);
 ```
 
-`OnUnsubmitAsync`/`OnDeleteAsync` are one-liners calling `.UnpostAsync(entity.Id, ct)`/`.DeleteAsync(id, ct)` on
+`OnUnsubmitAsync`/`OnDeleteAsync` are one-liners calling `.UnpostAsync(entity.Id, ct)`/`.DeleteAsync(entity.Id, ct)` on
 the same writer — no balance to maintain, so there's nothing else to do.
 
 **Two more live examples of the exact same family**, worth a glance if `ExchangeRatesRegister` alone doesn't

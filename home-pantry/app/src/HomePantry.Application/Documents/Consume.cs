@@ -130,10 +130,10 @@ public sealed class ConsumeBehavior(
         await stockWriter.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Consume entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var stockWriter = registers.GetWriter<IBalanceRegisterWriter<StockMovement, StockBalance>>();
-        await stockWriter.DeleteAsync(id, cancellationToken);
+        await stockWriter.DeleteAsync(entity.Id, cancellationToken);
     }
 }
 

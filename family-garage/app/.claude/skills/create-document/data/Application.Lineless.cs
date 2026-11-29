@@ -49,9 +49,9 @@ public class {{Name}}Behavior(ISimpleNumberingSystem numbering) : IDocumentBehav
         // await registers.GetPostingService().UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync({{Name}} entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
-        // await registers.GetPostingService().UnpostAsync(id, cancellationToken);
+        // await registers.GetPostingService().UnpostAsync(entity.Id, cancellationToken);
     }
 
     // OPTIONAL — the rest of IDocumentBehavior<{{Name}}> (reference.md §5), defaulted to a no-op.

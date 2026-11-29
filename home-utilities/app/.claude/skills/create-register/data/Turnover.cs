@@ -59,6 +59,6 @@ public sealed partial class {{Name}}Register : TurnoverRegister<{{Name}}Movement
 //       public async ValueTask OnUnsubmitAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
 //           await registers.GetWriter<ITurnoverRegisterWriter<{{Name}}Movement>>().UnpostAsync(entity.Id, cancellationToken);
 //
-//       public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-//           new(registers.GetWriter<ITurnoverRegisterWriter<{{Name}}Movement>>().DeleteAsync(id, cancellationToken));
+//       public ValueTask OnDeleteAsync({{Doc}} entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+//           new(registers.GetWriter<ITurnoverRegisterWriter<{{Name}}Movement>>().DeleteAsync(entity.Id, cancellationToken));
 //   }

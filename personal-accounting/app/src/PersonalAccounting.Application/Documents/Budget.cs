@@ -60,8 +60,8 @@ public class BudgetBehavior(
     public async ValueTask OnUnsubmitAsync(Budget entity, ISubmitScope registers, CancellationToken cancellationToken) =>
         await registers.GetWriter<IDocumentInfoRegisterWriter<BudgetPlanRecord>>().UnpostAsync(entity.Id, cancellationToken);
 
-    public ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken) =>
-        new(registers.GetWriter<IDocumentInfoRegisterWriter<BudgetPlanRecord>>().DeleteAsync(id, cancellationToken));
+    public ValueTask OnDeleteAsync(Budget entity, ISubmitScope registers, CancellationToken cancellationToken) =>
+        new(registers.GetWriter<IDocumentInfoRegisterWriter<BudgetPlanRecord>>().DeleteAsync(entity.Id, cancellationToken));
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(Budget entity, ExportFormat format, string? layoutTag,
         ILookupRepository lookup, IPrintRendererResolver renderer, IStringLocalizer localizer, TimeZoneInfo? timeZone,

@@ -76,10 +76,10 @@ public sealed class MealPlanBehavior(ISimpleNumberingSystem numbering, ICurrentT
         await writer.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(MealPlan entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var writer = registers.GetWriter<IDocumentInfoRegisterWriter<PlannedMealsRecord>>();
-        await writer.DeleteAsync(id, cancellationToken);
+        await writer.DeleteAsync(entity.Id, cancellationToken);
     }
 }
 

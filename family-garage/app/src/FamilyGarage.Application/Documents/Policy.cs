@@ -98,10 +98,10 @@ public class PolicyBehavior(
         await registers.GetWriter<IDocumentInfoRegisterWriter<PolicyValidityRecord>>().UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Policy entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
-        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<IDocumentInfoRegisterWriter<PolicyValidityRecord>>().DeleteAsync(id, cancellationToken);
+        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<IDocumentInfoRegisterWriter<PolicyValidityRecord>>().DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(

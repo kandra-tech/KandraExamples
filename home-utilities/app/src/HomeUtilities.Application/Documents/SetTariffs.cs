@@ -67,10 +67,10 @@ public class SetTariffsBehavior(
         await writer.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(SetTariffs entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var writer = registers.GetWriter<IDocumentInfoRegisterWriter<TariffRecord>>();
-        await writer.DeleteAsync(id, cancellationToken);
+        await writer.DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(SetTariffs entity, ExportFormat format, string? layoutTag,

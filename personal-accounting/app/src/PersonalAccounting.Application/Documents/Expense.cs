@@ -89,10 +89,10 @@ public class ExpenseBehavior(
         await registers.GetWriter<ITurnoverRegisterWriter<CategoryTurnoverMovement>>().UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Expense entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
-        await registers.GetWriter<IBalanceRegisterWriter<AccountBalanceMovement, AccountBalancesBalance>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<ITurnoverRegisterWriter<CategoryTurnoverMovement>>().DeleteAsync(id, cancellationToken);
+        await registers.GetWriter<IBalanceRegisterWriter<AccountBalanceMovement, AccountBalancesBalance>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<ITurnoverRegisterWriter<CategoryTurnoverMovement>>().DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(Expense entity, ExportFormat format, string? layoutTag,

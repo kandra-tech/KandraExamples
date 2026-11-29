@@ -42,10 +42,10 @@ public sealed class ChoreDoneBehavior(ISimpleNumberingSystem numbering) : IDocum
         await writer.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(ChoreDone entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var writer = registers.GetWriter<IDocumentInfoRegisterWriter<ChoreLogRecord>>();
-        await writer.DeleteAsync(id, cancellationToken);
+        await writer.DeleteAsync(entity.Id, cancellationToken);
     }
 }
 

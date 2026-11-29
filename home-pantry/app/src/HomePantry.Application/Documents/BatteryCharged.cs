@@ -87,13 +87,13 @@ public sealed class BatteryChargedBehavior(
         await cyclesWriter.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(BatteryCharged entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var logWriter = registers.GetWriter<IDocumentInfoRegisterWriter<BatteryLogRecord>>();
         var cyclesWriter = registers.GetWriter<ITurnoverRegisterWriter<BatteryCyclesMovement>>();
 
-        await logWriter.DeleteAsync(id, cancellationToken);
-        await cyclesWriter.DeleteAsync(id, cancellationToken);
+        await logWriter.DeleteAsync(entity.Id, cancellationToken);
+        await cyclesWriter.DeleteAsync(entity.Id, cancellationToken);
     }
 }
 

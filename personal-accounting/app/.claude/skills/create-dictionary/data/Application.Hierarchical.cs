@@ -42,7 +42,7 @@ public class {{Name}}Behavior(ISimpleNumberingSystem numbering) : IHierarchicalD
     // {
     // }
 
-    // public ValueTask OnDeleteAsync(Guid id, CancellationToken cancellationToken)
+    // public ValueTask OnDeleteAsync({{Name}}Node entity, CancellationToken cancellationToken)
     // {
     // }
 }

@@ -319,12 +319,14 @@ public interface IDictionaryBehavior<TEntity> where TEntity : class, IDictionary
     ValueTask OnOpenAsync(TEntity entity, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     ValueTask OnSaveAsync(TEntity entity, bool isInsert, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     ValueTask OnSubmitAsync(TEntity entity, bool isInsert, CancellationToken cancellationToken) => ValueTask.CompletedTask;
-    ValueTask OnDeleteAsync(Guid id, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+    ValueTask OnDeleteAsync(TEntity entity, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 }
 ```
 
 `OnSubmitAsync` exists on the shape but is essentially vestigial for dictionaries in practice — dictionaries
-don't post/submit the way documents do; you'll almost never override it. Every hook has a `ValueTask.CompletedTask`
+don't post/submit the way documents do; you'll almost never override it. `OnDeleteAsync` gets the stored record,
+tracked (a folder or leaf for a hierarchical dictionary); a change it makes is saved together with the delete, and it
+runs only for a real delete (not for an unknown id or an already deleted record). Every hook has a `ValueTask.CompletedTask`
 default via C# default interface implementation, so a behavior only needs to override what it actually uses.
 
 Flat and hierarchical each add their own "new entity" hook(s) on top of the shared four:

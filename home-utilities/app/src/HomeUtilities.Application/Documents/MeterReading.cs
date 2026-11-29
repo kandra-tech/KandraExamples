@@ -91,10 +91,10 @@ public class MeterReadingBehavior(
         await writer.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(MeterReading entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var writer = registers.GetWriter<IDocumentInfoRegisterWriter<MeterReadingRecord>>();
-        await writer.DeleteAsync(id, cancellationToken);
+        await writer.DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(MeterReading entity, ExportFormat format, string? layoutTag,

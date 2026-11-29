@@ -212,13 +212,13 @@ public sealed class PurchaseBehavior(
         await priceWriter.UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Purchase entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
         var stockWriter = registers.GetWriter<IBalanceRegisterWriter<StockMovement, StockBalance>>();
-        await stockWriter.DeleteAsync(id, cancellationToken);
+        await stockWriter.DeleteAsync(entity.Id, cancellationToken);
 
         var priceWriter = registers.GetWriter<IDocumentInfoRegisterWriter<LastPriceRecord>>();
-        await priceWriter.DeleteAsync(id, cancellationToken);
+        await priceWriter.DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(

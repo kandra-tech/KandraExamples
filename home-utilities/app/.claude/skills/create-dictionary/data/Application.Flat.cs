@@ -40,7 +40,7 @@ public class {{Name}}Behavior(ISimpleNumberingSystem numbering) : IFlatDictionar
     // {
     // }
 
-    // public ValueTask OnDeleteAsync(Guid id, CancellationToken cancellationToken)
+    // public ValueTask OnDeleteAsync({{Name}} entity, CancellationToken cancellationToken)
     // {
     // }
 }

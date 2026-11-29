@@ -186,12 +186,12 @@ public class ServiceBehavior(
         await registers.GetWriter<IDocumentInfoRegisterWriter<OdometerRecord>>().UnpostAsync(entity.Id, cancellationToken);
     }
 
-    public async ValueTask OnDeleteAsync(Guid id, ISubmitScope registers, CancellationToken cancellationToken)
+    public async ValueTask OnDeleteAsync(Service entity, ISubmitScope registers, CancellationToken cancellationToken)
     {
-        await registers.GetWriter<IDocumentInfoRegisterWriter<LastDoneRecord>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<ITurnoverRegisterWriter<ServiceLinesMovement>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(id, cancellationToken);
-        await registers.GetWriter<IDocumentInfoRegisterWriter<OdometerRecord>>().DeleteAsync(id, cancellationToken);
+        await registers.GetWriter<IDocumentInfoRegisterWriter<LastDoneRecord>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<ITurnoverRegisterWriter<ServiceLinesMovement>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<ITurnoverRegisterWriter<VehicleCostsMovement>>().DeleteAsync(entity.Id, cancellationToken);
+        await registers.GetWriter<IDocumentInfoRegisterWriter<OdometerRecord>>().DeleteAsync(entity.Id, cancellationToken);
     }
 
     public async ValueTask<PrintRenderOutput?> OnPrintAsync(
