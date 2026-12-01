@@ -81,3 +81,7 @@ The adoption review (Claude Code) found six more, all fixed. The five testable o
 - 2026-11-02: adopted into Kandra Examples (ports 7227/5227) and the adoption review's fixes above.
 - 2026-11-04: demo data now ships as an English and a Ukrainian package with the same content (`-demo-en`, `-demo-uk`; English is the default), and the README screenshots were retaken in the dark theme, in both languages.
 - 2026-11-18: a desktop host (`Desktop` project, Photino window, per-user SQLite) was added next to the web host; the registrations moved into a shared host file.
+- 2026-12-01: the demo packages failed to apply on some days of the month (about one day in eleven): their monthly invoices were
+  dated 30 days apart, so two billing months could fall in one calendar month (on 2026-11-29, Aug 1 and Aug 31), and the second
+  invoice for the same provider was refused as a duplicate. Monthly anchors now move 31 days apart in both languages (package
+  version 2); the rest of the relative dates moved with them, so their order is unchanged.

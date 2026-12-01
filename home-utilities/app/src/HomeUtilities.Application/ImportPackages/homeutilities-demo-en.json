@@ -2,7 +2,7 @@
   "$schema": "./homeutilities.import.schema.json",
   "format": "kandra-import/1",
   "package": "homeutilities-demo-en",
-  "version": 1,
+  "version": 2,
   "origin": "demoSeed",
   "configuration": "HomeUtilities",
   "title": "HomeUtilities demo data (English)",
@@ -358,7 +358,7 @@
       "items": [
         {
           "$id": "tariffs-1",
-          "date": "$today-185d",
+          "date": "$today-191d",
           "lines": [
             {
               "serviceId": {
@@ -434,7 +434,7 @@
         },
         {
           "$id": "tariffs-2",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -516,7 +516,7 @@
       "items": [
         {
           "$id": "readings-0",
-          "date": "$today-180d",
+          "date": "$today-186d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -565,7 +565,7 @@
         },
         {
           "$id": "readings-1",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -614,7 +614,7 @@
         },
         {
           "$id": "readings-2",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -663,7 +663,7 @@
         },
         {
           "$id": "readings-3",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -712,7 +712,7 @@
         },
         {
           "$id": "readings-4",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -761,7 +761,7 @@
         },
         {
           "$id": "readings-5",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "propertyId": {
             "$ref": "prop-flat"
           },
@@ -857,14 +857,14 @@
       "items": [
         {
           "$id": "inv-m1-elec",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-elec"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -894,14 +894,14 @@
         },
         {
           "$id": "inv-m1-gas",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-gas"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -919,14 +919,14 @@
         },
         {
           "$id": "inv-m1-water",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-water"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -956,14 +956,14 @@
         },
         {
           "$id": "inv-m1-heat",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-heat"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -978,14 +978,14 @@
         },
         {
           "$id": "inv-m2-elec",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-elec"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1015,14 +1015,14 @@
         },
         {
           "$id": "inv-m2-gas",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-gas"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1040,14 +1040,14 @@
         },
         {
           "$id": "inv-m2-water",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-water"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1077,14 +1077,14 @@
         },
         {
           "$id": "inv-m2-heat",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-heat"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1099,14 +1099,14 @@
         },
         {
           "$id": "inv-m3-elec",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-elec"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1136,14 +1136,14 @@
         },
         {
           "$id": "inv-m3-gas",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-gas"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1161,14 +1161,14 @@
         },
         {
           "$id": "inv-m3-water",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-water"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1198,14 +1198,14 @@
         },
         {
           "$id": "inv-m3-heat",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-heat"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1220,14 +1220,14 @@
         },
         {
           "$id": "inv-m4-elec",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-elec"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1257,14 +1257,14 @@
         },
         {
           "$id": "inv-m4-gas",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-gas"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1282,14 +1282,14 @@
         },
         {
           "$id": "inv-m4-water",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-water"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1319,14 +1319,14 @@
         },
         {
           "$id": "inv-m4-heat",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-heat"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1341,14 +1341,14 @@
         },
         {
           "$id": "inv-m5-elec",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-elec"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1378,14 +1378,14 @@
         },
         {
           "$id": "inv-m5-gas",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-gas"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1403,14 +1403,14 @@
         },
         {
           "$id": "inv-m5-water",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-water"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1440,14 +1440,14 @@
         },
         {
           "$id": "inv-m5-heat",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-heat"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1469,7 +1469,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -1506,7 +1506,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -1531,7 +1531,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -1568,7 +1568,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -1583,14 +1583,14 @@
         },
         {
           "$id": "inv-m1-bld",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-bld"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -1605,14 +1605,14 @@
         },
         {
           "$id": "inv-m1-garbage",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-garbage"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -1627,14 +1627,14 @@
         },
         {
           "$id": "inv-m1-elevator",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-elevator"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -1649,14 +1649,14 @@
         },
         {
           "$id": "inv-m1-domophone",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-domophone"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-180d",
+          "month": "$today-186d",
           "lines": [
             {
               "serviceId": {
@@ -1671,14 +1671,14 @@
         },
         {
           "$id": "inv-m2-bld",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-bld"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1693,14 +1693,14 @@
         },
         {
           "$id": "inv-m2-garbage",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-garbage"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1715,14 +1715,14 @@
         },
         {
           "$id": "inv-m2-elevator",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-elevator"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1737,14 +1737,14 @@
         },
         {
           "$id": "inv-m2-domophone",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-domophone"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-150d",
+          "month": "$today-155d",
           "lines": [
             {
               "serviceId": {
@@ -1759,14 +1759,14 @@
         },
         {
           "$id": "inv-m3-bld",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-bld"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1781,14 +1781,14 @@
         },
         {
           "$id": "inv-m3-garbage",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-garbage"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1803,14 +1803,14 @@
         },
         {
           "$id": "inv-m3-elevator",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-elevator"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1825,14 +1825,14 @@
         },
         {
           "$id": "inv-m3-domophone",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-domophone"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-120d",
+          "month": "$today-124d",
           "lines": [
             {
               "serviceId": {
@@ -1847,14 +1847,14 @@
         },
         {
           "$id": "inv-m4-bld",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-bld"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1869,14 +1869,14 @@
         },
         {
           "$id": "inv-m4-garbage",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-garbage"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1891,14 +1891,14 @@
         },
         {
           "$id": "inv-m4-elevator",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-elevator"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1913,14 +1913,14 @@
         },
         {
           "$id": "inv-m4-domophone",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-domophone"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-90d",
+          "month": "$today-93d",
           "lines": [
             {
               "serviceId": {
@@ -1935,14 +1935,14 @@
         },
         {
           "$id": "inv-m5-bld",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-bld"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1957,14 +1957,14 @@
         },
         {
           "$id": "inv-m5-garbage",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-garbage"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -1979,14 +1979,14 @@
         },
         {
           "$id": "inv-m5-elevator",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-elevator"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -2001,14 +2001,14 @@
         },
         {
           "$id": "inv-m5-domophone",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-domophone"
           },
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-60d",
+          "month": "$today-62d",
           "lines": [
             {
               "serviceId": {
@@ -2030,7 +2030,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -2052,7 +2052,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -2074,7 +2074,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -2096,7 +2096,7 @@
           "propertyId": {
             "$ref": "prop-flat"
           },
-          "month": "$today-30d",
+          "month": "$today-31d",
           "lines": [
             {
               "serviceId": {
@@ -2117,7 +2117,7 @@
       "items": [
         {
           "$id": "pay-m1-elec",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-elec"
           },
@@ -2129,7 +2129,7 @@
         },
         {
           "$id": "pay-m1-gas",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-gas"
           },
@@ -2141,7 +2141,7 @@
         },
         {
           "$id": "pay-m1-water",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-water"
           },
@@ -2153,7 +2153,7 @@
         },
         {
           "$id": "pay-m1-heat",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-heat"
           },
@@ -2165,7 +2165,7 @@
         },
         {
           "$id": "pay-m2-elec",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-elec"
           },
@@ -2177,7 +2177,7 @@
         },
         {
           "$id": "pay-m2-gas",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-gas"
           },
@@ -2189,7 +2189,7 @@
         },
         {
           "$id": "pay-m2-water",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-water"
           },
@@ -2201,7 +2201,7 @@
         },
         {
           "$id": "pay-m2-heat",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-heat"
           },
@@ -2213,7 +2213,7 @@
         },
         {
           "$id": "pay-m3-elec",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-elec"
           },
@@ -2225,7 +2225,7 @@
         },
         {
           "$id": "pay-m3-gas",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-gas"
           },
@@ -2237,7 +2237,7 @@
         },
         {
           "$id": "pay-m3-water",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-water"
           },
@@ -2249,7 +2249,7 @@
         },
         {
           "$id": "pay-m3-heat",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-heat"
           },
@@ -2261,7 +2261,7 @@
         },
         {
           "$id": "pay-m4-elec",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-elec"
           },
@@ -2273,7 +2273,7 @@
         },
         {
           "$id": "pay-m4-gas",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-gas"
           },
@@ -2285,7 +2285,7 @@
         },
         {
           "$id": "pay-m4-water",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-water"
           },
@@ -2297,7 +2297,7 @@
         },
         {
           "$id": "pay-m4-heat",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-heat"
           },
@@ -2309,7 +2309,7 @@
         },
         {
           "$id": "pay-m5-elec",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-elec"
           },
@@ -2321,7 +2321,7 @@
         },
         {
           "$id": "pay-m5-gas",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-gas"
           },
@@ -2333,7 +2333,7 @@
         },
         {
           "$id": "pay-m5-water",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-water"
           },
@@ -2345,7 +2345,7 @@
         },
         {
           "$id": "pay-m5-heat",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-heat"
           },
@@ -2393,7 +2393,7 @@
         },
         {
           "$id": "pay-m1-bld",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-bld"
           },
@@ -2405,7 +2405,7 @@
         },
         {
           "$id": "pay-m1-garbage",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-garbage"
           },
@@ -2417,7 +2417,7 @@
         },
         {
           "$id": "pay-m1-elevator",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-elevator"
           },
@@ -2429,7 +2429,7 @@
         },
         {
           "$id": "pay-m1-domophone",
-          "date": "$today-150d",
+          "date": "$today-155d",
           "providerId": {
             "$ref": "prov-domophone"
           },
@@ -2441,7 +2441,7 @@
         },
         {
           "$id": "pay-m2-bld",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-bld"
           },
@@ -2453,7 +2453,7 @@
         },
         {
           "$id": "pay-m2-garbage",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-garbage"
           },
@@ -2465,7 +2465,7 @@
         },
         {
           "$id": "pay-m2-elevator",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-elevator"
           },
@@ -2477,7 +2477,7 @@
         },
         {
           "$id": "pay-m2-domophone",
-          "date": "$today-120d",
+          "date": "$today-124d",
           "providerId": {
             "$ref": "prov-domophone"
           },
@@ -2489,7 +2489,7 @@
         },
         {
           "$id": "pay-m3-bld",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-bld"
           },
@@ -2501,7 +2501,7 @@
         },
         {
           "$id": "pay-m3-garbage",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-garbage"
           },
@@ -2513,7 +2513,7 @@
         },
         {
           "$id": "pay-m3-elevator",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-elevator"
           },
@@ -2525,7 +2525,7 @@
         },
         {
           "$id": "pay-m3-domophone",
-          "date": "$today-90d",
+          "date": "$today-93d",
           "providerId": {
             "$ref": "prov-domophone"
           },
@@ -2537,7 +2537,7 @@
         },
         {
           "$id": "pay-m4-bld",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-bld"
           },
@@ -2549,7 +2549,7 @@
         },
         {
           "$id": "pay-m4-garbage",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-garbage"
           },
@@ -2561,7 +2561,7 @@
         },
         {
           "$id": "pay-m4-elevator",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-elevator"
           },
@@ -2573,7 +2573,7 @@
         },
         {
           "$id": "pay-m4-domophone",
-          "date": "$today-60d",
+          "date": "$today-62d",
           "providerId": {
             "$ref": "prov-domophone"
           },
@@ -2585,7 +2585,7 @@
         },
         {
           "$id": "pay-m5-bld",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-bld"
           },
@@ -2597,7 +2597,7 @@
         },
         {
           "$id": "pay-m5-garbage",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-garbage"
           },
@@ -2609,7 +2609,7 @@
         },
         {
           "$id": "pay-m5-elevator",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-elevator"
           },
@@ -2621,7 +2621,7 @@
         },
         {
           "$id": "pay-m5-domophone",
-          "date": "$today-30d",
+          "date": "$today-31d",
           "providerId": {
             "$ref": "prov-domophone"
           },
