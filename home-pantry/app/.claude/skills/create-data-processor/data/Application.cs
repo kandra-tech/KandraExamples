@@ -29,12 +29,13 @@ public class {{Name}}Behavior(
         return ValueTask.CompletedTask;
     }
 
-    public async Task<{{Name}}Result> OnProcessAsync({{Name}}Dto input, CancellationToken cancellationToken)
+    public async Task<{{Name}}Result> OnProcessAsync({{Name}}Dto input, IProcessContext context, CancellationToken cancellationToken)
     {
         // do the work — call a plugin/external service for data if needed, then use the ordinary
         // I{Kind}CrudService<TDto,TQueryDto> to create/insert/submit a real document (or dictionary entry).
         var dto = await targetDocuments.NewAsync(/* seed fields from input */ cancellationToken);
         var created = await targetDocuments.InsertAsync(dto, cancellationToken);
+        context.Success($"Created {dto.Code}");
 
         return new {{Name}}Result
         {
@@ -54,7 +55,7 @@ public class {{Name}}Behavior(
 // {
 //     public string ObjectName => "{{Name}}";
 //
-//     public async Task<{{Name}}Result> OnProcessAsync({{Name}}Dto input, ISubmitScope registers, CancellationToken cancellationToken)
+//     public async Task<{{Name}}Result> OnProcessAsync({{Name}}Dto input, ISubmitScope registers, IProcessContext context, CancellationToken cancellationToken)
 //     {
 //         var writer = registers.GetWriter<IBalanceRegisterWriter<TMovement, TBalance>>(); // or whichever writer
 //         // ... build movements/records, await writer.PostAsync(...) ...

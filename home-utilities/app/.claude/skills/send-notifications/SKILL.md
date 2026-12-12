@@ -25,7 +25,8 @@ finished (or produced something to review), a batch partly failed, a document ne
 notify for something the user just did interactively and already sees on screen (a plain Save of their own
 document), and don't notify per-line/per-row — one summary per run. Failures of scheduled jobs are already
 announced by the engine (`NotifyOnFailure` on the job definition, 24h cooldown, recovery notice) — a processor
-need not send its own "I failed" message; throwing is enough.
+need not send its own "I failed" message; throwing is enough. A scheduled run that finishes with `Error` log lines
+(`CompletedWithErrors`) is announced the same way, so do not send a second message for those either.
 
 ## 2. Inject the service and build the message
 

@@ -48,7 +48,7 @@ public class CompanySettingsBehavior(
         input.Logo = (await constants.GetAsync<CompanyLogoConstant>(now, cancellationToken)).Value;
     }
 
-    public async Task<CompanySettingsResult> OnProcessAsync(CompanySettingsDto input, CancellationToken cancellationToken)
+    public async Task<CompanySettingsResult> OnProcessAsync(CompanySettingsDto input, IProcessContext context, CancellationToken cancellationToken)
     {
         var now = DateTime.UtcNow;
         var at = input.EffectiveFrom == default ? now.Date : input.EffectiveFrom;

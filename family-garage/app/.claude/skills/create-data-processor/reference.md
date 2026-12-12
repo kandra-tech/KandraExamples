@@ -24,7 +24,7 @@ Dictionary — there's no persisted entity on the other side of a mapping.
 **What replaces `OnSaveAsync`**: `IDataProcessorBehavior<TInput,TResult>` is deliberately the simplest behavior
 contract in the engine — no `Load`/`Save`/`Delete`, because there's nothing to persist. Just two hooks:
 `OnNewAsync(TInput input, CancellationToken)` (produce/default a fresh input — mirrors every other kind's "new"
-endpoint) and `OnProcessAsync(TInput input, CancellationToken) : Task<TResult>` (do the work, return a result —
+endpoint) and `OnProcessAsync(TInput input, IProcessContext context, CancellationToken) : Task<TResult>` (do the work, return a result —
 **this is the actual "run" entry point**, invoked by the generated page's Execute button). There is no
 `OnOpenAsync`/`OnSubmitAsync` either — a processor doesn't "open" or "submit," it just runs once per click.
 
@@ -110,6 +110,10 @@ sets it: `[KandraDataProcessorForm(Name = "ImportNbuRates", ValidatorType = type
 ResultDtoType = typeof(ImportNbuRatesResult))]` — copy that shape, don't omit `ValidatorType` the way a Report
 Dto can get away with omitting it.
 
+### On the input Dto: `Runs`
+
+`[KandraDataProcessorForm(..., Runs = DataProcessorRuns.Parallel)]` (`Kandra.Attributes.Application`) lets runs of the processor overlap. The default, `DataProcessorRuns.Single`, allows one run per processor per company: a second start from the page connects to the running run, and a scheduled or MCP start is refused. Mark `Parallel` only when the processor writes nothing, or its writes are safe when two runs interleave. A register-writing processor marked `Parallel` gets warning KANDRAGEN017.
+
 ### On the result Dto (`IDataProcessorResultDto`, property-level)
 
 | Attribute | Namespace | Meaning |
@@ -143,13 +147,67 @@ public interface IDataProcessorBehavior<TInput, TResult>
 
     ValueTask OnNewAsync(TInput input, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
-    Task<TResult> OnProcessAsync(TInput input, CancellationToken cancellationToken);  // the "run" entry point
+    Task<TResult> OnProcessAsync(TInput input, IProcessContext context, CancellationToken cancellationToken);  // the "run" entry point
 }
 ```
 
 `OnNewAsync` returns `ValueTask` (not `Task`) — the one difference in shape from `IReportBehavior<,>.OnNewAsync`,
 which returns `Task`; both exist purely to seed sensible defaults server-side (`ImportNbuRatesBehavior.OnNewAsync`
 sets `input.Date = DateTime.UtcNow.Date`).
+
+## 2a. Run context: `IProcessContext`
+
+Namespace `Kandra.Application.Abstractions.Behaviors`, next to the behavior interfaces. Exact overloads of `Arg` are in the engine's `Arg` class (see `look-up-engine-api` for finding them).
+
+```csharp
+public interface IProcessContext : IProgressReporter
+{
+    IRunLogLine Info(LocalizedString template, params object?[] args);
+    IRunLogLine Info(string text);
+    IRunLogLine Success(LocalizedString template, params object?[] args);
+    IRunLogLine Success(string text);
+    IRunLogLine Warning(LocalizedString template, params object?[] args);
+    IRunLogLine Warning(string text);
+    IRunLogLine Error(LocalizedString template, params object?[] args);
+    IRunLogLine Error(string text);
+}
+
+public interface IRunLogLine                  // the line just written; it is committed on the next context call or at the end of the run
+{
+    IRunLogLine Detail(string? text);         // expandable block under the line
+    IRunLogLine Link(object? target);         // an extra link the sentence does not mention
+    IRunLogLine Key(string? key);             // groups the lines of one item
+}
+
+public interface IProgressReporter
+{
+    void Progress(decimal? fraction, string? stage = null);     // null fraction = indeterminate
+    IProgressPhase Phase(string name, decimal weight = 1, int? total = null);
+    IReadOnlyList<IProgressPhase> Phases(params (string Name, decimal Weight)[] phases);   // exact shares, declared up front
+}
+
+public interface IProgressPhase : IDisposable  // disposing moves the bar to the end of the phase's share
+{
+    string Name { get; }
+    int? Total { get; set; }
+    void Step();
+    void Step(int count);
+}
+
+// Typed template arguments (Arg.*), each becomes a RunArg of its kind:
+//   Arg.Entity(entityOrDto)       display text and a link
+//   Arg.Number(value, format?)    decimal/double
+//   Arg.Money(amount, currency)   the currency as a code string or a currency entity
+//   Arg.Date(value)               DateTime or DateOnly; shown in the starter's time zone
+//   Arg.Code(value)               row numbers, identifiers: monospace
+//   Arg.Strong(value)             emphasised plain value
+
+NullProcessContext.Instance       // discards every line and phase; for tests that call a behavior directly
+```
+
+Log level rules: `Success` = an item was created; `Warning` = the user should look, the run went on; `Error` = an item failed and the run goes on. A failure of the whole run is an exception (the run ends `Failed`). The engine derives the status (`Completed`, `CompletedWithErrors` when any `Error` line was written, `Failed`, `Cancelled`); the behavior never sets it.
+
+The `CancellationToken` of `OnProcessAsync` is the run's token (Cancel, host shutdown), not the HTTP request's.
 
 ## 3. Client/server service and API client contracts
 
@@ -237,7 +295,7 @@ public class ImportNbuRatesBehavior(
         return ValueTask.CompletedTask;
     }
 
-    public async Task<ImportNbuRatesResult> OnProcessAsync(ImportNbuRatesDto input, CancellationToken cancellationToken)
+    public async Task<ImportNbuRatesResult> OnProcessAsync(ImportNbuRatesDto input, IProcessContext context, CancellationToken cancellationToken)
     {
         var date = DateOnly.FromDateTime((input.Date ?? DateTime.UtcNow).Date);
         var nbuRates = await nbuClient.GetRatesAsync(date, cancellationToken);   // call the plugin
@@ -346,7 +404,7 @@ public interface IRegisterWritingDataProcessorBehavior<TInput, TResult>
 {
     string ObjectName { get; }
     Task OnNewAsync(TInput input, CancellationToken cancellationToken) => Task.CompletedTask;   // Task, not ValueTask - the one shape difference from IDataProcessorBehavior<,>
-    Task<TResult> OnProcessAsync(TInput input, ISubmitScope registers, CancellationToken cancellationToken);
+    Task<TResult> OnProcessAsync(TInput input, ISubmitScope registers, IProcessContext context, CancellationToken cancellationToken);
 }
 ```
 

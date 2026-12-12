@@ -34,7 +34,7 @@ document's date.
    section for requisites), `[Caption("Company{Detail}")]` and a `[Description]`. A detail that needs a new section
    adds a `[FormSection("CompanySettings_Contacts", Order = 1)]` on the Dto (the Printing section moves to order 2) and
    its caption key.
-3. **Behavior**: read it in `OnNewAsync` with `ReadAsync<Company{Detail}Constant>(now, ...)` and write it in `OnProcessAsync`
+3. **Behavior**: read it in `OnNewAsync` with `ReadAsync<Company{Detail}Constant>(now, ...)` and write it in `OnProcessAsync` (its `context` parameter is for log lines and progress, see `create-data-processor`; this recipe does not use it)
    with `WriteAsync<Company{Detail}Constant>("Company{Detail}", input.{Detail}, at, now, changed, ...)`. The helper methods
    are already in the class (they write only when the value changed and name it in the result message).
 4. **Letterhead**: the two lines under the company name are `requisites` (identity: tax code, VAT number) and `contacts`

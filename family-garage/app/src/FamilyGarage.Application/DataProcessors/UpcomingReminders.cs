@@ -34,7 +34,7 @@ public class UpcomingRemindersBehavior(
         input.LookAheadKm = (await constants.GetAsync<UpcomingKmAheadConstant>(DateTime.UtcNow, cancellationToken)).Value;
     }
 
-    public async Task<UpcomingRemindersResult> OnProcessAsync(UpcomingRemindersDto dto, CancellationToken cancellationToken)
+    public async Task<UpcomingRemindersResult> OnProcessAsync(UpcomingRemindersDto dto, IProcessContext context, CancellationToken cancellationToken)
     {
         var zone = timeZone.TimeZone;
         var items = await repository.GetUpcomingItemsAsync(

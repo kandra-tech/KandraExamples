@@ -43,7 +43,7 @@ public class RemindersBehavior(
         return ValueTask.CompletedTask;
     }
 
-    public async Task<RemindersResultDto> OnProcessAsync(RemindersDto input, CancellationToken cancellationToken)
+    public async Task<RemindersResultDto> OnProcessAsync(RemindersDto input, IProcessContext context, CancellationToken cancellationToken)
     {
         var now = DateTime.UtcNow;
 

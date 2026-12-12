@@ -37,7 +37,7 @@ public class RemindersBehavior(
         return Task.CompletedTask;
     }
 
-    public async Task<RemindersResultDto> OnProcessAsync(RemindersDto input, CancellationToken cancellationToken)
+    public async Task<RemindersResultDto> OnProcessAsync(RemindersDto input, IProcessContext context, CancellationToken cancellationToken)
     {
         var today = input.AsOfDate is { } asOf
             ? asOf.Date

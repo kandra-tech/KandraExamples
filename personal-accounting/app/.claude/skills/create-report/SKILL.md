@@ -186,6 +186,30 @@ optional default-interface method — only implement it if `[SupportedExportForm
 to `IPrintRendererResolver`, never hand-write CSV/PDF rendering code (`create-print-form`'s territory). The
 `{Name}ReportMapper` is a static Mapperly `[Mapper]` class the behavior calls directly — no DI, no `IMapper`.
 
+## 3a. Progress for a slow report (optional)
+
+A report that can take seconds shows a bar and a Cancel button after half a second if its behavior reports progress. Inject
+`IReportProgress` (`Kandra.Application.Abstractions.Behaviors`) into the behavior's constructor and use it like the context of a data
+processor ([`create-data-processor`](../create-data-processor/SKILL.md) §2a): `Phase(name, weight, total)` with `Step()`,
+`Phases(...)` declared up front, `Progress(fraction, stage)`.
+
+```csharp
+public sealed class MyReportBehavior(IReportsRepository repository, IReportProgress progress, IStringLocalizer localizer) : ...
+{
+    // in GetDataAsync:
+    using (progress.Phase(localizer["MyReport_Reading"].Value)) { rows = await repository.ReadAsync(filters, cancellationToken); }
+    using (var building = progress.Phase(localizer["MyReport_Building"].Value, total: rows.Count)) { foreach (var row in rows) { Build(row); building.Step(); } }
+}
+```
+
+- A report that does not inject it is unchanged: the page shows its usual spinner and, after half a second, a Cancel button without
+  a bar. Nothing to register; the engine supplies `IReportProgress` (a no-op where there is no progress, such as MCP and jobs).
+- Cancel aborts the request, so the behavior's `CancellationToken` is cancelled: pass it to every awaited call, or the query keeps
+  running after the user gave up.
+- There is no log, no result summary and no detail: progress is a fraction and a stage label, polled by the page.
+- MCP gets no progress from reports.
+- Declare phases only for the genuinely slow parts; a phase around a single fast query adds nothing.
+
 ## 4. DI registration — nothing to do
 
 `[KandraReportBehavior(typeof(Report{Name}Dto))]` on the Behavior (step 3) is all that's needed —

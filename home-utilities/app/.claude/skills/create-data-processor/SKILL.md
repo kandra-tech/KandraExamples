@@ -79,6 +79,81 @@ runtime by the server-side authorization check, and the auto-generated Execute c
 seeded from the *Dto name*, not from this string — a mismatch here silently makes the processor permanently
 unauthorized for everyone.
 
+## 2a. The run context
+
+`OnProcessAsync` receives an `IProcessContext context` after the input. It writes the run's log lines and progress: the page shows them while the run goes, and keeps them with the result. A processor with nothing to report ignores `context`; it still takes the parameter.
+
+**Log lines, by level.**
+
+- `Success`: an item was created (a document, a row). Not a problem, so not an `Error`.
+- `Info`: plain information about the run.
+- `Warning`: something the user should look at; the run went on.
+- `Error`: an item failed and the run goes on. A failure of the whole run is not a log line: throw, and the run ends as `Failed` with the exception's message as its problem.
+
+Each level has two overloads. The template form takes a resx key and typed arguments: the sentence comes from resx, and each argument is formatted by its kind.
+
+```csharp
+context.Success(localizer["BankImport_Created"], Arg.Entity(doc), Arg.Money(line.Amount, "UAH"), Arg.Entity(counterparty));
+```
+
+The plain form takes text as it is and never parses it. Use it for anything that comes from outside the application (a file, a counterparty name, a parser message), because braces in such text are not template syntax:
+
+```csharp
+context.Warning(diagnostic.Message);
+```
+
+Argument kinds: `Arg.Entity(x)` (an entity or Dto with an id: its display text and a link), `Arg.Number(x)`, `Arg.Money(amount, currency)`, `Arg.Date(x)`, `Arg.Code(x)` (row numbers and codes, shown in monospace), `Arg.Strong(x)`. Pick the kind on purpose: a bare argument is formatted by its type and shown as plain text.
+
+**Tail calls, and no terminal call.** `.Detail(text)` adds an expandable block under the line, `.Link(entity)` adds a link the sentence does not mention, and `.Key(string)` groups the lines of one item. They attach to the line just written; a sentence is never built with them. The engine commits the last line on the next context call or at the end of the run, so a line needs no closing call:
+
+```csharp
+context.Error(localizer["BankImport_RowFailed"], Arg.Code(row.Number), Arg.Entity(statement))
+       .Detail(exception.Message)
+       .Key($"row:{row.Number}");
+```
+
+**Whole sentences in resx.** Each message is one resx entry with its placeholders. Never join fragments in code (`localizer["A"] + " " + localizer["B"]`): Ukrainian and Russian change word order and noun cases, so a translator has to see the whole sentence. Numbers and dates go in as arguments, never pre-formatted into the text.
+
+**Progress phases.** Wrap each stage in a phase; the bar and the stage label follow it. A phase with a `total` counts its steps:
+
+```csharp
+using (context.Phase(localizer["BankImport_Parsing"].Value))
+{
+    parsed = Parse(file);                         // no total: the bar is indeterminate inside the phase
+}
+
+using (var creating = context.Phase(localizer["BankImport_Creating"].Value, weight: 9, total: lines.Count))
+{
+    foreach (var line in lines)
+    {
+        await CreateAsync(line, cancellationToken);
+        creating.Step();
+    }
+}
+```
+
+A phase's share of the bar is its weight over the weights of its siblings. When the shares must be exact, declare every phase up front with `context.Phases((name, weight), ...)`, which returns the phases in order. Disposing a phase moves the bar to the end of its share, also when an exception leaves it. `Step()` is cheap to call per item; the engine throttles what it records. `context.Progress(fraction, stage)` is for a processor that knows its own percentage (`null` means indeterminate).
+
+**The token belongs to the run.** The `CancellationToken` is the run's: the Cancel button, or the host shutting down. It is not the HTTP request's, so a user who leaves the page does not stop the run. Pass it to every awaited call. A cancelled run ends as `Cancelled`; do not catch the cancellation to log an `Error`.
+
+**Status is derived, not set.** The engine ends every run in one of four states: `Completed` (returned, no `Error` line), `CompletedWithErrors` (returned, at least one `Error` line), `Failed` (threw), `Cancelled` (the token was cancelled). The behavior never sets the status.
+
+**Partial completion is the behavior's decision.** A processor that does all its work in one transaction saves nothing when it fails. If the items done before a failure must stay, each item commits on its own (through the CRUD service, which saves), and an item's failure becomes an `Error` line while the run goes on. Design that before writing the loop, not after.
+
+**Single and parallel runs.** By default a processor runs one run at a time per company: a second start from the page connects to the running run, and a scheduled or MCP start is refused. Mark the form `Runs = DataProcessorRuns.Parallel` (`Kandra.Attributes.Application`) only when the processor writes nothing, or when its writes are safe if two runs interleave:
+
+```csharp
+[KandraDataProcessorForm(Name = "...", ValidatorType = typeof(...), ResultDtoType = typeof(...), Runs = DataProcessorRuns.Parallel)]
+```
+
+A processor that implements `IRegisterWritingDataProcessorBehavior` and is marked `Parallel` gets warning KANDRAGEN017. That warning asks the design question above; answer it, do not silence it.
+
+**Tests** call the behavior directly and pass `NullProcessContext.Instance`, which discards the lines and the phases:
+
+```csharp
+var result = await behavior.OnProcessAsync(input, NullProcessContext.Instance, CancellationToken.None);
+```
+
 ## 3. Only if it needs to write registers directly (rare)
 
 Most processors should create/submit documents instead (step 2). If a processor is a genuine administrative
@@ -162,6 +237,23 @@ after the upload TTL unless something attaches it to an owner. Two patterns, pic
 `CompanySettings` is also the pattern for a settings form over several constants: `OnNewAsync` fills it from the
 values valid now, `OnProcessAsync` writes only the values that changed, as new dated values from an effective-date
 field (first on the form). The input Dto's `[Description]` should say it is the intended editor of the logo constant.
+
+## 2b. Scheduled runs, MCP, and what else sees the log
+
+A processor written as above needs nothing more for these; know what they do with it.
+
+- **Scheduler.** A scheduled run goes through the same run service as the page. If a single-run processor is already running when
+  the schedule fires, the fire is recorded as `Skipped` (no error, no notification, and it does not count in a failure streak).
+  A run that ends `CompletedWithErrors` is recorded as `SucceededWithErrors` and notifies like a failure, so an `Error` line is
+  what pages the administrator: use `Error` for items that need a person, `Warning` for what can wait. `Failed` and `Cancelled` stay
+  failures. The run's log (lines, counts, the problem of a failed run) is kept as a structured document with the job run, and the
+  scheduler history opens it in the same log control the page uses; a quiet success keeps none and a skipped run none.
+- **MCP.** `execute_entity_operation` for a data processor starts a run and waits for it; the answer is
+  `{ result, status, log }` (`status` is `completed` or `completedWithErrors`; `log` has the counts and the first errors and
+  warnings, at most 20 lines). The caller gets progress notifications from the phases, a busy single-run processor is refused with an
+  "already running" error, and a caller that disconnects cancels the run, so the token matters here too. Write lines for a reader
+  who is an agent as well: the first errors are what it sees.
+- **Counts.** `Arg.Number` takes `decimal?`, `double?` and `long?`, so a count (`items.Count`) passes without a cast.
 
 ## 9. Verify
 

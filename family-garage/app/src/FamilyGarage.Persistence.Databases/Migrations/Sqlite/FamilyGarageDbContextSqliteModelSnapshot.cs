@@ -17,8 +17,8 @@ namespace FamilyGarage.Persistence.Databases.Migrations.Sqlite
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("CustomIndex:RenderingVersion", 2)
-                .HasAnnotation("ProductVersion", "10.0.14");
+                .HasAnnotation("CustomIndex:RenderingVersion", 3)
+                .HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("FamilyGarage.Domain.Entities.Dictionaries.FinanceContract", b =>
                 {
@@ -1852,6 +1852,9 @@ namespace FamilyGarage.Persistence.Databases.Migrations.Sqlite
                     b.Property<string>("JobName")
                         .IsRequired()
                         .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LogBlobId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("QuartzFireInstanceId")
