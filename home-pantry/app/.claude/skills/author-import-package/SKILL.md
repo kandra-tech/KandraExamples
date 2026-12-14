@@ -53,6 +53,33 @@ settings other documents depend on, then documents, then documents created from 
 | `constant` | One value; `$id` required. Add `"effectiveFrom": "2000-01-01"` (an ISO date, UTC) for company details that documents dated earlier must print: constants are read as of the document's date, and without it the value applies only from the moment of the import. A fixed date is fine here (it is not a document date). |
 | `createFrom` | Runs `New` on the target with the source document (Document Links prefill), applies `set`, inserts. Use it where the UI would use a "Create ..." button. |
 | `dataProcessor` | Runs `Execute` with `input`. Rows it creates are not stamped; the step is recorded in the package state. `run`: `once` (default) or `always`. `optional: true` turns a failure (say, no network) into a warning. |
+| `interfaceSlice` | A **shared** menu slice (see [Shared interface slices](#shared-interface-slices-interfaceslice) below); `$id` optional. |
+
+## Shared interface slices (`interfaceSlice`) {#shared-interface-slices-interfaceslice}
+
+A step can ship a shared menu slice (a named Include/Exclude subset of an interface's navigation nodes):
+
+```json
+{ "interfaceSlice": "Counter day", "$id": "slice-counter-day", "interface": "Default", "mode": "include",
+  "nodeIds": ["Nav_Sales/Order", "Nav_Sales/Customer"], "default": true }
+```
+
+- `interfaceSlice` is the slice name (at most 100 characters); `interface` is the interface it belongs to (an unknown
+  name is an error at `steps[i].interface`); `nodeIds` is required, an array of node ids (see the `add-interface-node`
+  skill for how ids are derived). `mode` is `include` (default) or `exclude`.
+- Only **shared** slices are written, never a personal one. The step is matched by interface + name (case-insensitive):
+  an existing shared slice is updated in place, otherwise one is created. A slice carries no import stamp, so the
+  package **overwrites** what an administrator edited by hand in a slice of that name; a second run reports `Unchanged`.
+- Node ids that match no node are kept as written (they are ignored when the slice is applied), so a package may name a
+  node a later version adds.
+- `"default": true` also marks the slice as a default for users who have not chosen. It only ever **adds** a mark;
+  removing one stays with an administrator, and it needs an administrator (the demo seeding runs as one).
+- Needs the `InterfaceSlice` **Update** permission (otherwise the item fails with that message); a dry run predicts the
+  outcome without writing.
+- **Manage slices** in the user menu writes the same step: its **Export JSON** (one shared slice) and **Export all
+  shared (JSON)** save a package of `interfaceSlice` steps that this importer reads back (the same export is
+  `GET api/v1/InterfaceSlices/{interface}/export`, which needs the same permission).
+- The schema snapshot lists the interface names, so regenerate it when a configuration adds an interface.
 
 ## `$id` rules: the import key
 

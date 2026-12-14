@@ -100,6 +100,15 @@ lines have a natural parent worth a group row and a subtotal. All of that, and a
 partner (letterhead, `ExportAsync`), is `create-print-form`'s scope, not this skill's — read it once the report's basic
 shape (filters/lines/behavior) is working.
 
+### A notice above the result (`[ReportNotice]`)
+
+A report that may not apply to the company's profile, or whose numbers are partial, stays in the menu and says so. Put a
+`string?` property with `[ReportNotice]` on the **result data Dto** (the one named by the filters Dto's
+`[SupportedPrintForm]`) and fill it in the behavior with a sentence already localized on the server. When it is not
+empty, the generated page shows it as a warning above the result (several properties show in declaration order);
+printing is unchanged, so add `[PrintRole]` too if the line belongs on paper. A property that is not a string is the
+build error `KANDRAUI045`.
+
 ## 2. Repository query (`{Config}.Domain/Commons/IReportsRepository.cs` + `{Config}.Persistence/Repositories/ReportsRepository.cs`)
 
 Add a method to the shared `IReportsRepository` interface (lives in `.Domain`, not `.Persistence` — so the

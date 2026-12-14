@@ -95,14 +95,81 @@ services.AddKandraInterface(HomeUtilitiesInterfaces.WarehouseOperator);
 ```
 
 **Registration order is significant** — the first `AddKandraInterface` call is served as the default. Once more
-than one Interface is visible to a user, a switcher automatically appears next to the language selector — no
-client-side wiring needed. See [`reference.md`](reference.md) for how the default/switcher selection works.
+than one Interface is visible to a user, they are listed under **Interface** in the user menu — no client-side
+wiring needed. See [`reference.md`](reference.md) for how the default/switcher selection works.
 
-## 6. Verify
+A second Interface is for a **role or a workspace**. A menu for a kind of company or user is a slice of `Default`
+(section 7), not a second Interface. An Interface whose effective menu is exactly one root link (not a folder) is shown
+without the sidebar (compact layout), which suits a single-screen workspace.
+
+## 6. Node ids: keep them stable
+
+Every node has an id: the parent's id, `/`, and its own segment (Entity = Dto name without `Dto`, Folder = caption
+key, Special = the kind name, Link = the route), e.g. `Nav_Sales/Customer`. Slices (shipped and users' own) refer to
+nodes by id, so an id that changes silently breaks them.
+
+- **Renaming a caption key or moving a node changes its derived id.** Keep the old one with an explicit id that
+  replaces the whole id: `InterfaceNodeDefinition.Entity(typeof(CustomerDto), id: "Nav_Sales/Customer")`; every
+  factory takes `id:`, and a folder takes it as its first argument:
+  `InterfaceNodeDefinition.Folder("Nav_Sales", new InterfaceNodeText("Nav_Trade"), "ShoppingCart", ...)`.
+- Two nodes of one Interface with the same id are a startup error.
+- **Keep an id snapshot test** (a test the configuration adds; the template does not ship one). The engine's
+  `InterfaceIdSnapshot.Check` compares every node id with a file next to the test and fails with the added and removed
+  ids:
+
+```csharp
+[Fact]
+public void InterfaceNodeIds_MatchStoredSnapshot()
+{
+    var diff = InterfaceIdSnapshot.Check([{Config}Interfaces.Default], SnapshotPath());
+
+    Assert.True(diff.IsEmpty, diff.Describe());
+}
+
+private static string SnapshotPath([CallerFilePath] string thisFile = "") =>
+    Path.Combine(Path.GetDirectoryName(thisFile)!, "interface-node-ids.snapshot.txt");
+```
+
+  After a deliberate change (a node added, removed, renamed, moved), run the test once with
+  `KANDRA_UPDATE_INTERFACE_SNAPSHOT=1` set to rewrite the file, then review its diff: a **removed** id you did not mean to
+  remove is a rename or move that needs an explicit id instead.
+
+## 7. Slices: one full menu, trimmed for a kind of company
+
+Keep one full `Default` Interface and ship **slices** of it. A slice is a named list of node ids that is either hidden
+from the full menu (**Exclude**) or the only part shown (**Include**). A node added later appears in an Exclude slice and
+does not appear in an Include one, so prefer Exclude slices that list what does not apply. Users stack slices in the
+**Interface** user menu, and make their own (**New slice…**).
+
+```csharp
+// {Config}.Application/Navigation/{Config}InterfaceSliceDefinitions.cs
+public static readonly InterfaceSliceDefinition NoManufacturing = new(
+    {Config}Interfaces.Default.Name, "NoManufacturing", new InterfaceNodeText("Slice_NoManufacturing"),
+    InterfaceSliceMode.Exclude,
+    [
+        InterfaceSliceNodeReference.Entity(typeof(ProductionOrderDto)),
+        InterfaceSliceNodeReference.Folder("Nav_Production"),
+    ]);
+
+// {Config}.Application/ConfigureServices.cs, next to AddKandraInterface
+services.AddKandraInterfaceSlice({Config}InterfaceSliceDefinitions.NoManufacturing);
+```
+
+`InterfaceSliceNodeReference.Entity(typeof(XDto))` hides every placement of the Dto (add folder caption keys to pick
+one), `.Folder("Nav_X")` a whole folder, `.ById(id)` a node by id. The title is a resx key (add it to the resx files;
+the namespaces are `Kandra.Application.Abstractions.Navigation` and `Kandra.Enums`). A reference that matches no node,
+an unknown interface or a duplicate slice name stops the application at startup. When you add a node that does not
+apply to a kind of company, add it to the slices it does not apply to.
+
+**A slice is not security.** It only changes what the menu shows: a hidden page still opens by link, and permissions
+decide what a user may do. Gate access with `visibility` and claims.
+
+## 8. Verify
 
 `dotnet build HomeUtilities.slnx`, then run the app (`dotnet run --project src/HomeUtilities.WebApi
 --launch-profile HomeUtilities.WebApi`) and confirm in the browser: the new node/folder appears in the sidebar in
-the right place with the right icon/caption, clicking it navigates to the right page, and (if you added a
-`visibility` gate) it disappears for a user/role that shouldn't see it. `GET /api/v1/interfaces/Default` (or
+the right place with the right icon/caption, clicking it navigates to the right page, (if you added a
+`visibility` gate) it disappears for a user/role that shouldn't see it, and (for a slice) the node is gone when you
+pick the slice under **Interface** in the user menu. `GET /api/v1/interfaces/Default` (or
 whichever Interface name) also lets you inspect the resolved tree directly — see
 [`reference.md`](reference.md)'s Troubleshooting section if something doesn't show up as expected.

@@ -85,8 +85,11 @@ services.AddKandraInterface(FamilyGarageInterfaces.WarehouseOperator); // a seco
 
 Call order is significant: the **first** `AddKandraInterface` call is served as the default (used when a user
 has no stored preference, or their stored preference is no longer visible to them). Once more than one
-Interface is visible to a signed-in user, a switcher automatically appears next to the language selector — no
-client-side wiring needed for that; it's driven entirely by how many Interfaces the API returns as visible.
+Interface is visible to a signed-in user, the **Interface** item of the user menu lists them — no client-side
+wiring needed for that; it's driven entirely by how many Interfaces the API returns as visible. The same item holds
+the slices of the current Interface (**Full interface**, the shipped, shared and personal slices, **New slice…**,
+**Manage slices…**); the active slices are remembered per Interface in local storage
+(`selectedInterfaceSlices.{interfaceName}`: absent = the administrator's default slices, `[]` = Full interface).
 
 `InterfaceDefinition` itself also takes a `Visibility` (same `InterfaceNodeVisibility?` shape as a node) —
 gates the whole Interface, not just one node. `Default`'s is `null` (visible to every authenticated user); a
