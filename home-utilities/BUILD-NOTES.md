@@ -85,3 +85,4 @@ The adoption review (Claude Code) found six more, all fixed. The five testable o
   dated 30 days apart, so two billing months could fall in one calendar month (on 2026-11-29, Aug 1 and Aug 31), and the second
   invoice for the same provider was refused as a duplicate. Monthly anchors now move 31 days apart in both languages (package
   version 2); the rest of the relative dates moved with them, so their order is unchanged.
+- 2026-12-20: moved to Kandra Core 0.8.1 and template 1.3.19 (skills from the template). Migrations were rebuilt: the template's `Initial` plus one migration for this application's own tables, so a database made by an earlier version has to be recreated.

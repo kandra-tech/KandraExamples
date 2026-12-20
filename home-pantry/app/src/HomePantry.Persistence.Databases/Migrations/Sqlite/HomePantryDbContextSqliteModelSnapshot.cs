@@ -1809,6 +1809,71 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                     b.ToTable("Sys_Installation", (string)null);
                 });
 
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSlice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InterfaceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Modified")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NodeIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("OwnerUserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerUserId");
+
+                    b.HasIndex("InterfaceName", "OwnerUserId");
+
+                    b.ToTable("Sys_InterfaceSlices", (string)null);
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSliceDefault", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InterfaceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SliceKey")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterfaceName", "SliceKey")
+                        .IsUnique();
+
+                    b.ToTable("Sys_InterfaceSliceDefaults", (string)null);
+                });
+
             modelBuilder.Entity("Kandra.Domain.Notifications.ChatMessage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3743,6 +3808,14 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSlice", b =>
+                {
+                    b.HasOne("HomePantry.Domain.Identity.DomainUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Kandra.Domain.Notifications.Notification", b =>

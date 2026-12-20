@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace HomePantry.Persistence.Databases.Migrations.Sqlite
+namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
 {
     /// <inheritdoc />
     public partial class Initial : Migration
@@ -150,7 +150,8 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                     FinishedAtUtc = table.Column<DateTime>(type: "TEXT", nullable: true),
                     Status = table.Column<int>(type: "INTEGER", nullable: false),
                     ResultSummary = table.Column<string>(type: "TEXT", nullable: true),
-                    ErrorMessage = table.Column<string>(type: "TEXT", nullable: true)
+                    ErrorMessage = table.Column<string>(type: "TEXT", nullable: true),
+                    LogBlobId = table.Column<Guid>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -328,6 +329,19 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Sys_Installation", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sys_InterfaceSliceDefaults",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    InterfaceName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    SliceKey = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sys_InterfaceSliceDefaults", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -638,6 +652,30 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                 });
 
             migrationBuilder.CreateTable(
+                name: "Sys_InterfaceSlices",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    InterfaceName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    OwnerUserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                    Mode = table.Column<int>(type: "INTEGER", nullable: false),
+                    NodeIds = table.Column<string>(type: "TEXT", nullable: false),
+                    Created = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    Modified = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sys_InterfaceSlices", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Sys_InterfaceSlices_App_Users_OwnerUserId",
+                        column: x => x.OwnerUserId,
+                        principalTable: "App_Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Sys_BlobReferences",
                 columns: table => new
                 {
@@ -925,6 +963,22 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Sys_InterfaceSliceDefaults_InterfaceName_SliceKey",
+                table: "Sys_InterfaceSliceDefaults",
+                columns: new[] { "InterfaceName", "SliceKey" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_InterfaceSlices_InterfaceName_OwnerUserId",
+                table: "Sys_InterfaceSlices",
+                columns: new[] { "InterfaceName", "OwnerUserId" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_InterfaceSlices_OwnerUserId",
+                table: "Sys_InterfaceSlices",
+                column: "OwnerUserId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Sys_Keys_Purpose",
                 table: "Sys_Keys",
                 column: "Purpose",
@@ -1106,6 +1160,12 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                 name: "Sys_Installation");
 
             migrationBuilder.DropTable(
+                name: "Sys_InterfaceSliceDefaults");
+
+            migrationBuilder.DropTable(
+                name: "Sys_InterfaceSlices");
+
+            migrationBuilder.DropTable(
                 name: "Sys_Keys");
 
             migrationBuilder.DropTable(
@@ -1130,10 +1190,10 @@ namespace HomePantry.Persistence.Databases.Migrations.Sqlite
                 name: "App_Roles");
 
             migrationBuilder.DropTable(
-                name: "App_Users");
+                name: "Sys_Blobs");
 
             migrationBuilder.DropTable(
-                name: "Sys_Blobs");
+                name: "App_Users");
 
             migrationBuilder.DropTable(
                 name: "Sys_Notifications");

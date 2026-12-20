@@ -22,7 +22,7 @@
     <!-- Manually-maintained exact pin to a published kandra-tech/KandraCore NuGet build (KandraCore ships
          every package in lockstep, one version for all) - bump by hand after validating a newer engine
          release, same posture as KandraWms's own Release pin. -->
-    <KandraCoreVersion>0.5.79</KandraCoreVersion>
+    <KandraCoreVersion>0.8.1</KandraCoreVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -51,6 +51,6 @@
     <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.local.config</RestoreConfigFile>
     <!-- Floats to the newest local pack (incl. 0.2.N-g<sha> prereleases from a non-main KandraCore
          branch) instead of the exact pin above - same as KandraWms's DebugLocalNuGet. -->
-    <KandraCoreVersion>0.5.*-*</KandraCoreVersion>
+    <KandraCoreVersion>0.8.*-*</KandraCoreVersion>
   </PropertyGroup>
 </Project>

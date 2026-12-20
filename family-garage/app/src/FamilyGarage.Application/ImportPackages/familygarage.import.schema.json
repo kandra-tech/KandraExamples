@@ -24,6 +24,48 @@
         "import"
       ]
     },
+    "identity": {
+      "enum": [
+        "stamp",
+        "id"
+      ],
+      "description": "\"id\": rows are matched by the Guid in each item's id and inserted with it (an export). Default \"stamp\"."
+    },
+    "source": {
+      "type": "object",
+      "description": "Where an export came from; a package from this very installation is a no-op.",
+      "properties": {
+        "installationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exportedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exportedBy": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "configuration": {
       "const": "FamilyGarage"
     },
@@ -527,6 +569,52 @@
           },
           {
             "type": "object",
+            "description": "A shared interface slice: a named Include/Exclude subset of an interface's menu. Matched by interface + name (updated or created). A slice only changes the menu, it does not restrict access.",
+            "properties": {
+              "interfaceSlice": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "The slice name."
+              },
+              "$id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "interface": {
+                "enum": [
+                  "Default"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "include",
+                  "exclude"
+                ],
+                "description": "include: only the listed nodes are shown; exclude: everything but the listed nodes. Default include."
+              },
+              "nodeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Node ids of the interface; a listed folder covers its subtree. Unknown ids are kept."
+              },
+              "default": {
+                "type": "boolean",
+                "description": "Also mark the slice as a default for users who have not chosen one (needs an administrator; existing marks stay)."
+              }
+            },
+            "required": [
+              "interfaceSlice",
+              "interface",
+              "nodeIds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
             "properties": {
               "createFrom": {
                 "type": "object",
@@ -584,7 +672,7 @@
   "additionalProperties": false,
   "$defs": {
     "reference": {
-      "description": "A reference to an object defined earlier in this package ($ref) or to an existing row looked up by Code ($code).",
+      "description": "A reference to an object defined earlier in this package ($ref), to an existing row looked up by Code ($code), or to an existing row by Guid ($guid, with $code as the fallback).",
       "oneOf": [
         {
           "type": "object",
@@ -607,6 +695,22 @@
           },
           "required": [
             "$code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$guid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "$code": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "$guid"
           ],
           "additionalProperties": false
         }
@@ -678,6 +782,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
           "description": "The vehicle involved in the accident."
@@ -739,6 +847,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "financeContractId": {
           "$ref": "#/$defs/guidOrReference",
           "description": "The finance contract being paid."
@@ -795,6 +907,10 @@
         "$id": {
           "type": "string",
           "minLength": 1
+        },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
         },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
@@ -859,6 +975,10 @@
         "$id": {
           "type": "string",
           "minLength": 1
+        },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
         },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
@@ -946,6 +1066,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
           "description": "The vehicle being serviced."
@@ -1028,6 +1152,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
           "description": "The vehicle being purchased."
@@ -1099,6 +1227,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "vehicleId": {
           "$ref": "#/$defs/guidOrReference",
           "description": "The vehicle being sold."
@@ -1151,6 +1283,10 @@
         "$id": {
           "type": "string",
           "minLength": 1
+        },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
         },
         "number": {
           "type": "string",
@@ -1224,6 +1360,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "parentId": {
           "anyOf": [
             {
@@ -1290,6 +1430,10 @@
           "type": "string",
           "minLength": 1
         },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
+        },
         "kind": {
           "description": "Kind of provider: service station, insurer, fuel station, dealer, bank, leasing company, other."
         },
@@ -1333,6 +1477,10 @@
         "$id": {
           "type": "string",
           "minLength": 1
+        },
+        "$deleted": {
+          "type": "boolean",
+          "description": "The row was deleted at the source: with identity \"id\" an existing row is soft-deleted, a missing one is skipped."
         },
         "make": {
           "type": "string",

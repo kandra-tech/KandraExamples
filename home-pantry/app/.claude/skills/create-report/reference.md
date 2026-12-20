@@ -323,7 +323,11 @@ Client-side page lifecycle (`ReportPageBase<TFilters,TResult,TData>`, the abstra
 closes) is worth knowing if a report seems to "not run": `OnInitializedAsync` calls `RepService.NewAsync()`
 (hits the Behavior's `OnNewAsync`) to seed `Filters`; `OnParametersSetAsync`/every filter change calls
 `FetchData()`, which checks `FiltersReady()` first and sets `Report = null` if it isn't (renders nothing below the
-filters — the loading indicator only shows while a ready report is actually fetching); `BuildRenderTree` itself guards `Filters is null` (the one Blazor render that happens before
+filters — the loading indicator only shows while a ready report is actually fetching). A ready report is then
+**validated on the client** with the registered `IValidator<TFilters>` (the same one the server runs; a Dto that sets
+`ValidatorType` on `[KandraReportForm]` gets that one instead): invalid filters, or a typed date the language cannot
+read, are not sent, and the messages show on the fields (a failure on a field the page does not show goes to an alert).
+So the defaults `OnNewAsync` returns should pass the validator; `BuildRenderTree` itself guards `Filters is null` (the one Blazor render that happens before
 `OnInitializedAsync`'s task resolves — the exact bug class §7 of
 [[feedback_report_generator_gotchas]] describes hitting once already, now fixed with this guard) separately
 from `Report is null`.

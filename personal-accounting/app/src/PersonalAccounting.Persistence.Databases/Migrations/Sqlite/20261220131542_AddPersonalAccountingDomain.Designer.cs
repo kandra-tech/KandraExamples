@@ -12,7 +12,7 @@ using PersonalAccounting.Persistence.Databases.Contexts;
 namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
 {
     [DbContext(typeof(PersonalAccountingDbContextSqlite))]
-    [Migration("20261122193502_AddPersonalAccountingDomain")]
+    [Migration("20261220131542_AddPersonalAccountingDomain")]
     partial class AddPersonalAccountingDomain
     {
         /// <inheritdoc />
@@ -20,8 +20,8 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("CustomIndex:RenderingVersion", 2)
-                .HasAnnotation("ProductVersion", "10.0.14");
+                .HasAnnotation("CustomIndex:RenderingVersion", 3)
+                .HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("Kandra.Domain.Accounting.AccountBalance", b =>
                 {
@@ -841,6 +841,71 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                     b.ToTable("Sys_Installation", (string)null);
                 });
 
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSlice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InterfaceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Modified")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NodeIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("OwnerUserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerUserId");
+
+                    b.HasIndex("InterfaceName", "OwnerUserId");
+
+                    b.ToTable("Sys_InterfaceSlices", (string)null);
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSliceDefault", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InterfaceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SliceKey")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterfaceName", "SliceKey")
+                        .IsUnique();
+
+                    b.ToTable("Sys_InterfaceSliceDefaults", (string)null);
+                });
+
             modelBuilder.Entity("Kandra.Domain.Notifications.ChatMessage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1256,6 +1321,9 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                     b.Property<string>("JobName")
                         .IsRequired()
                         .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LogBlobId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("QuartzFireInstanceId")
@@ -2139,6 +2207,14 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Navigation.InterfaceSlice", b =>
+                {
+                    b.HasOne("PersonalAccounting.Domain.Identity.DomainUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Kandra.Domain.Notifications.Notification", b =>
