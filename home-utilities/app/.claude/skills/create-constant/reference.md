@@ -302,12 +302,21 @@ instance property).
 | `SetAsync(name, value: string, date?, ct)` | Stores `value` **verbatim** as `ValueJson` — no envelope wrapping, caller's responsibility to shape it correctly. Rarely what you want directly. |
 | `SetAsync<T>(name, value: T, date?, ct)` | Wraps as `{"Value": ...}` — the normal typed write path. **Overload-resolution gotcha**: if `T` is itself `string`, a call written as `SetAsync(name, someString)` resolves to the non-generic overload above instead — pass the type argument explicitly, `SetAsync<string>(name, someString)`, to actually reach this one. |
 | `SetRawAsync(name, value: JsonElement, date?, ct)` | Same wrapping, for a value whose CLR type isn't known at compile time (the admin controller's add path). Upserts by exact `(Name, Date)` — the "add a new dated value" path. |
+| `EnsureCanSetAsync<T>(name, value: T, date?, ct)` | Runs the checks `SetAsync<T>` would run and writes nothing — for a form that saves several constants and must refuse before its first write. |
 | `UpdateValueAsync(id: Guid, value: JsonElement, ct)` | Edits **one existing row's value in place**, identified purely by `ConstantRecord.Id` — deliberately never touches or re-derives `Date`. Throws `NotFoundException` if the id doesn't match a live row. This is the admin UI's "edit in place" path — added specifically because re-deriving/matching a row by its effective instant across a network round trip (offset differences, DST, JSON precision) turned out to be unreliably fragile; see the `project_constants_admin_ui_implemented` memory's "Fourth round" for the incident that drove this split. |
 | `GetNames(ct)` | Every constant name known to the registry. |
 | `GetHistoryAsync(name, ct)` | Every dated row for one constant, newest first. |
 | `GetAllAsync(asOf?, ct)` | Every **known** constant's effective snapshot as of a date — including never-overridden ones via their compiled default. Fetches every non-deleted row (not just currently-effective ones) so a future-dated-only override can still be flagged (`ConstantSnapshot.HasFutureOverride`) rather than looking untouched. |
 | `DeleteAsync(name, date, ct)` | Soft-deletes one row, matched by exact `(Name, Date)`. |
 | `DeleteAsync(id, ct)` | Soft-deletes one row by `Id` — the admin API's actual path (round-tripping an exact instant through a URL for delete is needless fragility once precision is finer than a day). |
+
+**Checks.** After the permission and before anything is touched, every write runs the `IConstantCheck<C>`s registered with
+`AddConstantCheck<C, TCheck>()` (`Kandra.Application.Abstractions/Constants/IConstantCheck.cs`). A check gets a
+`ConstantChange<C>`: `Before` and `After` (the compiled default where no row applies), and the span `[From, Until)` up to the
+next dated row. A returned text becomes an `InvalidStateException` (HTTP 409, shown to the user as it is); null accepts. It is
+not called when the value stays the same. A delete is a change to the previous value. For a non-periodic constant `From` is
+`DateTime.MinValue`; for a protected one `Before`/`After` throw. A value that does not fit the type is refused when the constant
+has a check.
 
 `ConstantSnapshot` (`Kandra.Application.Abstractions/Constants/ConstantSnapshot.cs`):
 

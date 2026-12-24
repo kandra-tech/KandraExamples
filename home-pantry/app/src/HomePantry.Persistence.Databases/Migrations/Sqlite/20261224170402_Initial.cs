@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
+namespace HomePantry.Persistence.Databases.Migrations.Sqlite
 {
     /// <inheritdoc />
     public partial class Initial : Migration
@@ -168,6 +168,28 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Settings", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sys_AssistantTurns",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    UserId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    ConversationId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    StartedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    FinishedAt = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    Provider = table.Column<int>(type: "INTEGER", nullable: false),
+                    Model = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
+                    SettingsScope = table.Column<int>(type: "INTEGER", nullable: false),
+                    InputTokens = table.Column<long>(type: "INTEGER", nullable: true),
+                    OutputTokens = table.Column<long>(type: "INTEGER", nullable: true),
+                    ToolCallCount = table.Column<int>(type: "INTEGER", nullable: false),
+                    Outcome = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sys_AssistantTurns", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -524,6 +546,7 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     UserId = table.Column<Guid>(type: "TEXT", nullable: false),
                     TokenHash = table.Column<string>(type: "TEXT", unicode: false, fixedLength: true, maxLength: 64, nullable: false),
+                    PreviousTokenHash = table.Column<string>(type: "TEXT", unicode: false, fixedLength: true, maxLength: 64, nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     ExpiresAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     LastUsedAt = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -652,6 +675,33 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                 });
 
             migrationBuilder.CreateTable(
+                name: "Sys_AssistantSettings",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    Scope = table.Column<int>(type: "INTEGER", nullable: false),
+                    UserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                    Provider = table.Column<int>(type: "INTEGER", nullable: false),
+                    Endpoint = table.Column<string>(type: "TEXT", maxLength: 500, nullable: true),
+                    Model = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
+                    ApiKeyCipher = table.Column<string>(type: "TEXT", nullable: true),
+                    ApiKeyHint = table.Column<string>(type: "TEXT", maxLength: 32, nullable: true),
+                    Options = table.Column<string>(type: "TEXT", nullable: false),
+                    UpdatedByUserId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sys_AssistantSettings", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Sys_AssistantSettings_App_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "App_Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Sys_InterfaceSlices",
                 columns: table => new
                 {
@@ -671,6 +721,34 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                         name: "FK_Sys_InterfaceSlices_App_Users_OwnerUserId",
                         column: x => x.OwnerUserId,
                         principalTable: "App_Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sys_AssistantToolCalls",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    TurnId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    Ordinal = table.Column<int>(type: "INTEGER", nullable: false),
+                    ToolName = table.Column<string>(type: "TEXT", maxLength: 128, nullable: false),
+                    Operation = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                    EntityKind = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                    EntityTypeName = table.Column<string>(type: "TEXT", maxLength: 200, nullable: true),
+                    EntityId = table.Column<Guid>(type: "TEXT", nullable: true),
+                    DurationMs = table.Column<long>(type: "INTEGER", nullable: true),
+                    Succeeded = table.Column<bool>(type: "INTEGER", nullable: true),
+                    ApprovalId = table.Column<Guid>(type: "TEXT", nullable: true),
+                    ApprovalStatus = table.Column<int>(type: "INTEGER", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sys_AssistantToolCalls", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Sys_AssistantToolCalls_Sys_AssistantTurns_TurnId",
+                        column: x => x.TurnId,
+                        principalTable: "Sys_AssistantTurns",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -869,6 +947,43 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                 name: "IX_Sys_ApiKeys_UserId",
                 table: "Sys_ApiKeys",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantSettings_Scope",
+                table: "Sys_AssistantSettings",
+                column: "Scope",
+                unique: true,
+                filter: "\"Scope\" = 1");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantSettings_UserId",
+                table: "Sys_AssistantSettings",
+                column: "UserId",
+                unique: true,
+                filter: "\"UserId\" IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantToolCalls_ApprovalId",
+                table: "Sys_AssistantToolCalls",
+                column: "ApprovalId",
+                unique: true,
+                filter: "\"ApprovalId\" IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantToolCalls_TurnId_Ordinal",
+                table: "Sys_AssistantToolCalls",
+                columns: new[] { "TurnId", "Ordinal" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantTurns_StartedAt",
+                table: "Sys_AssistantTurns",
+                column: "StartedAt");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sys_AssistantTurns_UserId_StartedAt",
+                table: "Sys_AssistantTurns",
+                columns: new[] { "UserId", "StartedAt" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sys_BlobReferences_BlobId",
@@ -1133,6 +1248,12 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
                 name: "Sys_ApiKeys");
 
             migrationBuilder.DropTable(
+                name: "Sys_AssistantSettings");
+
+            migrationBuilder.DropTable(
+                name: "Sys_AssistantToolCalls");
+
+            migrationBuilder.DropTable(
                 name: "Sys_BlobReferences");
 
             migrationBuilder.DropTable(
@@ -1188,6 +1309,9 @@ namespace PersonalAccounting.Persistence.Databases.Migrations.Sqlite
 
             migrationBuilder.DropTable(
                 name: "App_Roles");
+
+            migrationBuilder.DropTable(
+                name: "Sys_AssistantTurns");
 
             migrationBuilder.DropTable(
                 name: "Sys_Blobs");

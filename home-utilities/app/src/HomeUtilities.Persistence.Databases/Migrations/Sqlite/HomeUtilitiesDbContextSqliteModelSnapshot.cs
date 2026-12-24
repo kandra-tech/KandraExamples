@@ -969,6 +969,166 @@ namespace HomeUtilities.Persistence.Databases.Migrations.Sqlite
                     b.ToTable("Sys_ApiKeys", (string)null);
                 });
 
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantSettings", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ApiKeyCipher")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ApiKeyHint")
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Endpoint")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Options")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Provider")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("UpdatedByUserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Scope")
+                        .IsUnique()
+                        .HasFilter("\"Scope\" = 1");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("\"UserId\" IS NOT NULL");
+
+                    b.ToTable("Sys_AssistantSettings", (string)null);
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantToolCall", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ApprovalId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ApprovalStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("DurationMs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("EntityId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EntityKind")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EntityTypeName")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Operation")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Ordinal")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("Succeeded")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ToolName")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("TurnId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApprovalId")
+                        .IsUnique()
+                        .HasFilter("\"ApprovalId\" IS NOT NULL");
+
+                    b.HasIndex("TurnId", "Ordinal")
+                        .IsUnique();
+
+                    b.ToTable("Sys_AssistantToolCalls", (string)null);
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantTurn", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ConversationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("InputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Outcome")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("OutputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Provider")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SettingsScope")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ToolCallCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StartedAt");
+
+                    b.HasIndex("UserId", "StartedAt");
+
+                    b.ToTable("Sys_AssistantTurns", (string)null);
+                });
+
             modelBuilder.Entity("Kandra.Domain.ChangeTracking.ChangeEvent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1281,6 +1441,12 @@ namespace HomeUtilities.Persistence.Databases.Migrations.Sqlite
 
                     b.Property<DateTime?>("LastUsedAt")
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("PreviousTokenHash")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("TEXT")
+                        .IsFixedLength();
 
                     b.Property<string>("TokenHash")
                         .IsRequired()
@@ -2752,6 +2918,23 @@ namespace HomeUtilities.Persistence.Databases.Migrations.Sqlite
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantSettings", b =>
+                {
+                    b.HasOne("HomeUtilities.Domain.Identity.DomainUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantToolCall", b =>
+                {
+                    b.HasOne("Kandra.Domain.Assistant.AssistantTurn", null)
+                        .WithMany("ToolCalls")
+                        .HasForeignKey("TurnId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Kandra.Domain.Constants.ConstantRecord", b =>
                 {
                     b.OwnsOne("Kandra.Domain.Entities.ImportStamp", "Import", b1 =>
@@ -3144,6 +3327,11 @@ namespace HomeUtilities.Persistence.Databases.Migrations.Sqlite
             modelBuilder.Entity("Kandra.Domain.Accounting.PostingBatch", b =>
                 {
                     b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("Kandra.Domain.Assistant.AssistantTurn", b =>
+                {
+                    b.Navigation("ToolCalls");
                 });
 
             modelBuilder.Entity("Kandra.Domain.Entities.Other.Blob", b =>

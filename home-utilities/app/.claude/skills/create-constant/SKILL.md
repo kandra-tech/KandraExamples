@@ -138,6 +138,12 @@ every write method permission-gated) — `SetAsync<T>(name, value, date, ct)` up
 instant-precision, not day-truncated — see also the linked memory on multi-timezone "effective from" design if
 you're ever asked to replicate this pattern elsewhere).
 
+**Does a submitted document post by this value?** Then a change dated before it leaves old entries that a resubmit would
+post differently. Register a check, which the engine runs before every write (page, API, data processor, import, delete):
+a class implementing `IConstantCheck<{Name}Constant>` that returns a localized reason or null, and
+`services.AddConstantCheck<{Name}Constant, {Name}Check>()` in `ConfigureServices.cs`. A form that writes the constant
+together with others calls `EnsureCanSetAsync` for it before its first write. See `reference.md` §5.
+
 ## 6. Verify
 
 `dotnet build HomeUtilities.slnx` (confirms the generator picked the new class up — no diagnostic, and

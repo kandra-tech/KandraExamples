@@ -158,3 +158,4 @@ The review by Gemini Argon 4 listed its fixes; in short:
 - 2026-11-04: demo data now ships as an English and a Ukrainian package with the same content (`-demo-en`, `-demo-uk`; English is the default), and the README screenshots were retaken in the dark theme, in both languages.
 - 2026-11-18: a desktop host (`Desktop` project, Photino window, per-user SQLite) was added next to the web host; the registrations moved into a shared host file.
 - 2026-12-20: moved to Kandra Core 0.8.1 and template 1.3.19 (skills from the template). Migrations were rebuilt: the template's `Initial` plus one migration for this application's own tables, so a database made by an earlier version has to be recreated.
+- 2026-12-24: moved to Kandra Core 0.8.9 and template 1.3.20. Migrations were rebuilt again the same way (the template's `Initial` plus one for this application's own tables), so a database made by an earlier version has to be recreated.
