@@ -63,6 +63,7 @@
     <PackageVersion Include="Kandra.Generators.TypeRegistry" Version="$(KandraCoreVersion)" />
     <PackageVersion Include="Kandra.Generators.Ui.Blazor" Version="$(KandraCoreVersion)" />
     <PackageVersion Include="Kandra.Localization" Version="$(KandraCoreVersion)" />
+    <PackageVersion Include="Kandra.Mcp" Version="$(KandraCoreVersion)" />
     <PackageVersion Include="Kandra.Persistence" Version="$(KandraCoreVersion)" />
     <PackageVersion Include="Kandra.Validators" Version="$(KandraCoreVersion)" />
     <!-- Pins the transitive System.Security.Cryptography.Pkcs (GHSA-846f-f764-76mx) pulled in by EF Design tooling -->

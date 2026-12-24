@@ -13,6 +13,7 @@ public static class Program
     private static readonly KandraDesktopOptions Options = new()
     {
         AppName = "HomeUtilities",
+        McpPath = "/mcp", // where HomeUtilitiesHost maps the MCP server; the About box shows the full address
         Title = "Home Utilities",
         IconFile = "homeutilities.ico",
         Commands =

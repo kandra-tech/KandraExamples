@@ -136,6 +136,12 @@ to deriving a name from `RootNamespace` instead — a safety net, not a substitu
   `Kandra__Database__IncompatibleHistory=Reset`) recreates it after saving a copy to `backups/`. Keep `Program.cs`
   on `KandraWebApplication.CreateBuilder(args)` so a published app started from another folder still finds its
   `appsettings.json`.
+  **AI assistants (MCP):** the same file registers the MCP server (`AddKandraMcp<GeneratedFamilyGarageEntityCatalog>`, `MapKandraMcp("/mcp")`), so it covers
+  both hosts. `/mcp` accepts an API key only (header `X-Api-Key`) and acts with that user's permissions; a new entity is exposed to it by the
+  generated catalog, with nothing to wire. It also turns on **Connect an AI assistant** (My profile, **API keys and AI assistants**), which
+  downloads a ready project folder for an AI app; `workspacePrefix` and `displayName` name its files and texts. For a container or a
+  reverse proxy set `Kandra:Mcp:PublicUrl`. To give the assistant this application's own rules, implement `IAiWorkspaceContentProvider`
+  and register it with `AddKandraAiWorkspaceContent<T>()`.
 - **`FamilyGarage.Client.MudBlazor`** — the runnable Blazor WebAssembly app. Entity pages are 100%
   generated (`Kandra.Generators.Ui.Blazor`) once you have entities — there is no hand-written page anywhere in
   this project, and there shouldn't be; if a generated page doesn't look right, the fix is in the Dto's

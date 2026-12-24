@@ -13,6 +13,7 @@ public static class Program
     private static readonly KandraDesktopOptions Options = new()
     {
         AppName = "HomePantry",
+        McpPath = "/mcp", // where HomePantryHost maps the MCP server; the About box shows the full address
         Title = "Home Pantry",
         IconFile = "homepantry.ico",
         Commands =

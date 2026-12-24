@@ -13,6 +13,7 @@ public static class Program
     private static readonly KandraDesktopOptions Options = new()
     {
         AppName = "PersonalAccounting",
+        McpPath = "/mcp", // where PersonalAccountingHost maps the MCP server; the About box shows the full address
         Title = "Personal Accounting",
         IconFile = "personalaccounting.ico",
         Commands =

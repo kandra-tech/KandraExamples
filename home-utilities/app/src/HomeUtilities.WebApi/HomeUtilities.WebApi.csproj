@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <PackageReference Include="Kandra.Api.Lib" />
+    <PackageReference Include="Kandra.Mcp" />
     <PackageReference Include="Kandra.Generators.Api" PrivateAssets="all" />
   </ItemGroup>
 

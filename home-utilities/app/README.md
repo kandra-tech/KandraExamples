@@ -55,6 +55,13 @@ dotnet run --project src/HomeUtilities.Desktop
 
 The data (SQLite file, blobs, keys, backups) lives in `%LOCALAPPDATA%\HomeUtilities`; the first start opens the same first-run wizard. `Kandra:DataPath` overrides the folder. The window's system menu has Open data folder, Back up database and Reset to first run.
 
+## AI assistants
+
+The application has an MCP server at `/mcp` for AI assistants, which signs in with an API key and acts with that user's
+permissions. To connect one, open **My profile**, **API keys and AI assistants**, **Connect an AI assistant**: it creates a key and
+downloads a ready project folder for Claude Desktop, ChatGPT (Codex) or Antigravity (developers: also Cursor and VS Code).
+The folder's README holds the steps.
+
 ## Screenshots
 
 | | |

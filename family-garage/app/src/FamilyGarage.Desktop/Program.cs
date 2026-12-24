@@ -13,6 +13,7 @@ public static class Program
     private static readonly KandraDesktopOptions Options = new()
     {
         AppName = "FamilyGarage",
+        McpPath = "/mcp", // where FamilyGarageHost maps the MCP server; the About box shows the full address
         Title = "Family Garage",
         IconFile = "familygarage.ico",
         Commands =

@@ -1,4 +1,5 @@
 using Kandra.Api.Lib;
+using Kandra.Mcp;
 using Kandra.Persistence;
 using PersonalAccounting.Application;
 using PersonalAccounting.Domain.Identity;
@@ -25,6 +26,9 @@ internal static class PersonalAccountingHost
         // builder.Services.AddKandraConfigurationIdentity("MyConfiguration", requiredComponent: "my.component");
         builder.Services.AddPersonalAccountingPersistence();
         builder.Services.AddPersonalAccountingApplication();
+        // The MCP server at /mcp, for AI assistants that sign in with an API key. It also turns on "Connect an AI
+        // assistant" in the API keys window; the prefix starts the file and server names of that download.
+        builder.Services.AddKandraMcp<GeneratedPersonalAccountingEntityCatalog>("PersonalAccounting", workspacePrefix: "accounting", displayName: "Personal Accounting");
         return builder;
     }
 
@@ -34,6 +38,7 @@ internal static class PersonalAccountingHost
         await app.Services.MigrateAndSeedAsync<PersonalAccountingDbContext>();
 
         app.UseKandra();
+        app.MapKandraMcp("/mcp");
         return app;
     }
 }

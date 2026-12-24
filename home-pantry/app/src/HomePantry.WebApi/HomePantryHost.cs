@@ -1,4 +1,5 @@
 using Kandra.Api.Lib;
+using Kandra.Mcp;
 using Kandra.Persistence;
 using HomePantry.Application;
 using HomePantry.Domain.Identity;
@@ -25,6 +26,9 @@ internal static class HomePantryHost
         // builder.Services.AddKandraConfigurationIdentity("MyConfiguration", requiredComponent: "my.component");
         builder.Services.AddHomePantryPersistence();
         builder.Services.AddHomePantryApplication();
+        // The MCP server at /mcp, for AI assistants that sign in with an API key. It also turns on "Connect an AI
+        // assistant" in the API keys window; the prefix starts the file and server names of that download.
+        builder.Services.AddKandraMcp<GeneratedHomePantryEntityCatalog>("HomePantry", workspacePrefix: "pantry", displayName: "Home Pantry");
         return builder;
     }
 
@@ -34,6 +38,7 @@ internal static class HomePantryHost
         await app.Services.MigrateAndSeedAsync<HomePantryDbContext>();
 
         app.UseKandra();
+        app.MapKandraMcp("/mcp");
         return app;
     }
 }
