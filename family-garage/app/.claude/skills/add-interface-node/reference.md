@@ -89,7 +89,7 @@ Interface is visible to a signed-in user, the **Interface** item of the user men
 wiring needed for that; it's driven entirely by how many Interfaces the API returns as visible. The same item holds
 the slices of the current Interface (**Full interface**, the shipped, shared and personal slices, **New slice…**,
 **Manage slices…**); the active slices are remembered per Interface in local storage
-(`selectedInterfaceSlices.{interfaceName}`: absent = the administrator's default slices, `[]` = Full interface).
+(`selectedInterfaceSlices.{interfaceName}`, with `{companyCode}:` before the name on a multi-company host: absent = the administrator's default slices, `[]` = Full interface).
 
 `InterfaceDefinition` itself also takes a `Visibility` (same `InterfaceNodeVisibility?` shape as a node) —
 gates the whole Interface, not just one node. `Default`'s is `null` (visible to every authenticated user); a
