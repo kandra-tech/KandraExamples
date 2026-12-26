@@ -1,4 +1,4 @@
-// TEMPLATE — Independent/Periodic Info family: no live consumer in this repo yet (../reference.md §1/§8) —
+// TEMPLATE — Independent/Periodic Info family: its one live use is FiscalEvents.cs in Kandra WMS (../reference.md §1/§8) —
 // read that before picking this over document-bound Info. Rows are written directly (imports, admin UI,
 // dictionary behaviors), NOT only through document posting — the one family whose writer is plain,
 // constructor-injectable DI, not gated behind ISubmitScope.

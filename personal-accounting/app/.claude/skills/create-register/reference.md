@@ -53,16 +53,16 @@ Dto `[Description]` and `[RegisterTransactions(typeof(...))]`; the register's `[
 | Family | Base class | Balance table? | Write path | Live consumer(s) in `PersonalAccounting` |
 |---|---|---|---|---|
 | **Balance** | `BalanceRegister<TMovement,TBalance>` | Yes — maintained running totals, atomic delta upserts | Document posting only, keyed `IBalanceRegisterWriter<,>` | `InventoryRegister` (§8) |
-| **Turnover** | `TurnoverRegister<TMovement>` | No — the movement log *is* the register | Document posting only, keyed `ITurnoverRegisterWriter<>` | **None.** Writer + DI extension (`AddTurnoverRegister<>()`) exist and compile, but no consumer and no test in this repo exercises them — treat as validated-by-design, not validated-by-use (`src/KandraCore/CLAUDE.md`'s own words: "no live consumer"), not equal footing with Balance/Info |
+| **Turnover** | `TurnoverRegister<TMovement>` | No — the movement log *is* the register | Document posting only, keyed `ITurnoverRegisterWriter<>` | In Kandra WMS: `SalesRegister`, `PurchasesRegister`, `VatEventsRegister` and others; every example app of the KandraExamples repository has one too. Wiring is hand-written (`AddTurnoverRegister<>()` in the Persistence project's `ConfigureServices.cs`: the DI generator only follows Balance registers). Resources are never negative; a return is an expense movement (`IsExpense`) |
 | **Document-bound Info** | `DocumentInfoRegister<TRecord>` | No — a replace-by-recorder log, no accumulation | Document posting only, keyed `IDocumentInfoRegisterWriter<>` | `ExchangeRatesRegister`, `PricesRegister`, `CostingMethodSettingsRegister` (§8) |
-| **Independent/Periodic Info** | `PeriodicInfoRegister<TRecord>` | No | **Plain injectable** `IInfoRegisterWriter<,,>` — not keyed | **None yet.** DI-wired (`AddPeriodicInfoRegister<...>()` is generated the moment such a record type exists) but nothing in this repo uses it today |
+| **Independent/Periodic Info** | `PeriodicInfoRegister<TRecord>` | No | **Plain injectable** `IInfoRegisterWriter<,,>` — not keyed | `FiscalEventsRegister` in the reference configuration (Kandra WMS), the log of fiscal-register operations, written by the fiscalization service. `AddPeriodicInfoRegister<...>()` is generated the moment such a record type exists |
 
 Default to **Balance** if you need a running total that must never go negative (stock, available credit, ...).
 Default to **document-bound Info** if a document *sets* a value (a rate, a price, a setting effective from a
-date) rather than *accumulating* one — three of the four live registers in this repo are exactly this shape.
+date) rather than *accumulating* one (exchange rates, prices, settings).
 Reach for **Turnover** when you need period totals and not a maintained balance (`Sales`/`Purchases` are the examples);
 reach for **independent Info** only if the data must be settable outside document posting entirely - it has no form of its
-own and nothing uses it yet, so a value users enter is almost always a document-bound Info register fed by a "set values"
+own, so a value users enter is almost always a document-bound Info register fed by a "set values"
 document (`RateImport` is the example), shown by a report.
 
 There's also a bare `InfoRegister<TRecord>` base one level above Periodic/Document-bound (`Kandra.Domain.
@@ -578,11 +578,11 @@ answer your shape question: `PricesRegister` (`Prices.cs`, posted by `PriceListB
 convention, safe here specifically because a document-bound Info register has no balance/upsert unique index to
 collide on — see the nullable-dimensions caveat in §2).
 
-### Independent/periodic Info - unproven, use with eyes open
+### Independent/periodic Info - little used, check the alternative first
 
-Turnover has live consumers (`Sales`, `Purchases`, `VatEvents`). The independent/periodic Info family is real, DI-wired
-and documented above (§1/§4/§6), but nothing uses it, so there is no worked example. It has no form: you would have to
-write the data's editor yourself. Before committing to it, check whether the shape you need is a document-bound Info
+The one live register of this family is `FiscalEvents` in Kandra WMS: the fiscalization service adds a row per operation with
+`IInfoRegisterWriter<,,>.SetAsync`, and a report shows them. No live register changes or clears a value, and no example app uses
+the family. It has no form: for data that users edit you would have to write the editor yourself. Before committing to it, check whether the shape you need is a document-bound Info
 register fed by a "set values" document (§1's guidance).
 
 ## 9. The register-transactions viewer — fully generated, two attributes are all you write

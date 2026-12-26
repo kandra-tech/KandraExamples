@@ -1,4 +1,4 @@
-// TEMPLATE — Turnover family: no live consumer in this repo yet (../reference.md §1/§8) — read that before
+// TEMPLATE — Turnover family: live examples are Sales.cs / Purchases.cs in Kandra WMS (../reference.md §1/§8) — read that before
 // picking this over Balance/document-bound Info just because it looks like a lighter-weight fit.
 // Target: {{Config}}.Domain/Entities/Registers/{{Name}}.cs (append below Dimensions.cs and, if used,
 // Resources.cs/Details.cs in the same file).

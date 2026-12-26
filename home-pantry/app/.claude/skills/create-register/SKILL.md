@@ -39,9 +39,9 @@ Read `reference.md` §1 for the full comparison and default guidance. Short vers
 total that must never go negative (stock, credit) — the only family with a maintained totals table. **Document-
 bound Info** if a document *sets* a value (a rate, a price, a period setting) rather than accumulating one —
 this is the most common shape in this repo (`ExchangeRatesRegister`/`PricesRegister`/
-`CostingMethodSettingsRegister` are all this family). **Turnover** (period totals without a running balance) has two live examples in the reference configuration (`Sales`,
-`Purchases`; the one hand-registered DI line is in step 5). **Independent/periodic Info** has no form and no live
-consumer, so a value users must *enter* (a rate, a price) is a **document-bound Info register written by a "set values"
+`CostingMethodSettingsRegister` are all this family). **Turnover** (period totals without a running balance) is in everyday use in the reference configuration (Kandra WMS): `Sales`,
+`Purchases`, `VatEvents` and more (the one hand-registered DI line is in step 5). **Independent/periodic Info** has no form; its one live
+use is `FiscalEvents` in the reference configuration (Kandra WMS), a log a service writes. So a value users must *enter* (a rate, a price) is a **document-bound Info register written by a "set values"
 document**, not an independent one. Which register for which spec wording: [`plan-configuration`](../plan-configuration/reference.md).
 
 ## 2. Dimensions class — every family needs one

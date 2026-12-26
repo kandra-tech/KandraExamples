@@ -26,12 +26,12 @@ verify) and what's hand-maintained vs. generated.
 ## Then pick exactly one family
 
 - `Balance.cs` → same file. Running-total register with a maintained balance table (e.g. `InventoryRegister`).
-- `Turnover.cs` → same file. Movement log only, no balance table — **no live consumer in this repo**, read
+- `Turnover.cs` → same file. Movement log only, no balance table (live in the reference configuration (Kandra WMS): `Sales`, `Purchases`), read
   `../reference.md` §1/§8 before picking this over Balance/document-bound Info.
 - `DocumentInfo.cs` → same file. A document *sets* a value (rate/price/setting) — the most common family in
   this repo (`ExchangeRatesRegister`/`PricesRegister`/`CostingMethodSettingsRegister`).
 - `PeriodicInfo.cs` → same file. Independent write mode (imports, admin UI, dictionary behaviors — not document
-  posting) — **no live consumer in this repo**, same caveat as Turnover.
+  posting). One live use in the reference configuration (Kandra WMS): `FiscalEvents`. Check first whether a document-bound Info register would do.
 
 ## Placeholder legend
 
