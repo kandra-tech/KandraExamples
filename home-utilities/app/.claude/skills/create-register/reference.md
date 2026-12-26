@@ -271,8 +271,8 @@ public abstract class Balance<TDimensions, TResources> : IBalance
     public TResources Resources { get; set; } // current balance
     public int Version { get; set; }         // optimistic-concurrency counter, engine-managed — a manually-
                                               // incremented column with bounded (3-attempt) retry on conflict,
-                                              // not a per-provider atomic upsert; deliberate scope-down, see
-                                              // techdebt/TECH_DEBT.md TD-004 if you're tempted to "fix" it
+                                              // not a per-provider atomic upsert: the balance guard is C# code
+                                              // and can't run inside one SQL statement, so don't "fix" it
 }
 
 // DocumentInfoRecord<TDimensions,TDetails> — DocumentInfoRecord.cs (extends PeriodicInfoRecord)
