@@ -80,6 +80,11 @@ An unattended installation answers both from its settings: `Kandra__Setup__Organ
 
 ## Things to know
 
+- The company-settings processor carries `[InvalidatesClientCache]` on its Dto: running it tells the client to drop cached handler
+  responses and lookups, since handlers may read these constants. Keep it when you change the form. A new constant read by a
+  client-cached handler (`[KandraHandler(CacheSeconds = n)]`) also gets the attribute itself, so an edit on the constants page
+  invalidates too (`create-constant`).
+
 - **Do not edit the constant on the constants admin page for the logo**: the logo is a blob reference that the form keeps
   attached; the form is its only editor. Text constants can be edited either way.
 - The constants are history-aware on purpose: a reprint of a document shows the company details valid on its date. Do not

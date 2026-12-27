@@ -39,7 +39,14 @@ Companion file: [`reference.md`](reference.md) - modeling patterns for the shape
    double-entry accounting it stays empty. When something fails, read the real exception
    before changing anything; [`troubleshoot-configuration`](../troubleshoot-configuration/SKILL.md) lists the failures agents actually hit, and
    [`look-up-engine-api`](../look-up-engine-api/SKILL.md) says where to find a signature.
-8. **Describe the model for the AI agent that will use it.** The built-in MCP server shows an agent the plain-English
+8. **A copied file is wrong until you have checked every name in it.** Starting a new entity from an existing one (a
+   second document like the first) is fine, but the copy compiles while still carrying the old entity's names, and
+   nothing reports them. After copying, go through each file and rename every inherited name: class, file and folder
+   names, the form's `Name` and the Refit `[PathPrefix]` that must match it, resx keys, `[Description]` texts, the
+   numbering bucket and its code prefix, the nav node, the claims, register and report names, comments. Search the new
+   files for the old entity's name; it must not appear anywhere. A comment that is no longer true is fixed or deleted,
+   never copied on.
+9. **Describe the model for the AI agent that will use it.** The built-in MCP server shows an agent the plain-English
    `[Description]` of every Dto class and its non-obvious fields, of every register class and of **every register
    Dimensions/Resources/Details property** (registers have no Dto, so those are the only explanation an agent gets: unit,
    currency, sign, sentinels). Write them as you create each entity; the `data/` skeletons carry the placeholders.
@@ -85,6 +92,20 @@ filtering/sorting/paging, change history, soft delete, import packages, constant
 - Navigation: the sidebar tree (folders for Documents / Reports / Reference data).
 - Seed data: what the demo package contains. Nothing the code depends on may exist *only* there: a real installation
   never applies the demo package, so the application must work on an empty database (reference.md section 1).
+
+**Keep the entity list where the next session finds it**: `DOMAIN.md` at the configuration's root, the one plan file
+this skill asks for (create it if it is missing; a later session reads it before planning anything). One row per entity:
+
+| Entity | Kind | Depends on | Status |
+|---|---|---|---|
+| Warehouse | Dictionary | - | `src/{Config}.Forms/Dictionaries/WarehouseDto.cs` |
+| Stock | Balance register | Item, Warehouse | planned |
+
+*Depends on* names the entities it references; inside a stage, build those first. *Status* is `planned` until the
+entity's main file exists (its Dto; for a register, an enum or a constant, its class), then the path of that file: it is
+read off the repository, never off how finished the work feels. Change the row in the same step that builds the entity,
+and fix a row whose path no longer exists. A later session reads the file, finds the first `planned` row and goes on
+from there instead of planning again.
 
 **Then check the plan against the red-flag table in [`reference.md`](reference.md) section 1.** Two mistakes are
 common and expensive: modeling a value that holds from a date (an exchange rate, a price) as a *dictionary* row, and
@@ -147,6 +168,7 @@ dotnet run --project src/{Config}.WebApi --launch-profile {Config}.UI     # http
 
 - `dotnet build` and `dotnet test` pass; every acceptance check of the spec is a test or was demonstrated in the UI.
 - Every Dto class and every register (class and properties) has a real `[Description]`, not a placeholder.
+- `DOMAIN.md` has a path in every row; a row still `planned` is named in your report.
 - A short `README.md`: prerequisites, build, run, login, tests. Update the existing README instead of adding files;
   do not write handover or report documents the task did not ask for.
 - No leftover scratch files, test databases, screenshots or scripts in the repository.

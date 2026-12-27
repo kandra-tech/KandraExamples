@@ -71,6 +71,10 @@ Append `<data>` entries to the resx files (open the file, add before `</root>`; 
   pages (866/1251/1252): Ukrainian `і ї є` and Russian text turn into `?` or mojibake when a Python/PowerShell one-liner
   prints or writes them without an explicit UTF-8. If you must script, open and write with `encoding="utf-8"`, never
   `print` the result to judge it, and re-read the file afterwards.
+- **Garbled text when you read a file means stop.** If Cyrillic arrives as `Ð¿Ñ€Ð¸`, `?????` or `���`, the bytes were
+  decoded wrongly and the real text never reached you. Do not edit that file and do not write it back: saving makes the
+  damage permanent. Read it again with the editor tool; if it is still garbled, tell the user which file it is, ask them
+  to save it as UTF-8, and continue only after re-reading it. Never try to repair the text yourself.
 - Keep the XML indentation of the existing entries (two spaces, then four for `<value>`), UTF-8 without BOM.
 - Escape `&`, `<`, `>` in values (`&amp;` ...).
 - Do not invent translations you are not sure of; an English fallback is better than a wrong word.

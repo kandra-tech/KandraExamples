@@ -64,9 +64,21 @@ The services you resolve (all generated from your Dtos, nothing to register):
 
 ## What to test (and what not)
 
+**A test states a fact of the requirement, never a copy of the code.** Take the expected values from the spec (or from
+what the user said), in the user's terms, and get them through what the user would look at: a balance, a report row, the
+document as it reopens. If the expected value can be read straight off the code under test, the test checks nothing and
+always passes. A copy of `OnSubmitAsync`: "after submit there is a movement with `IsExpense = true` and `Amount = 3`". A
+test: "receive 10 into warehouse A, move 3 to B: A holds 7, B holds 3"; a swapped direction breaks it. Name the test after
+the requirement (`Moving_goods_between_warehouses_keeps_the_total`) and keep the setup to the records the fact needs.
+
+**A failing test means the code is wrong, not the expectation.** Fix the behavior, the validator or the model. Changing an
+expected number changes the requirement: do it only when the user changes the requirement, and say so in your report.
+A requirement the engine has no feature for fails its test, and that is the right result: report it, do not bend the test.
+
 Per document type, one test for **each of**:
 
-1. **Submit** writes the expected register rows (dimensions and amounts, direction).
+1. **Submit** has the effect the spec describes, read back the way the user sees it (a balance, a report row) with
+   numbers that come from the spec, not from the behavior.
 2. **Edit while posted**: change the amount, `UpdateAsync` the posted document, assert the register shows the new numbers
    and no leftovers from the old ones (the engine re-posts a posted document on save).
 3. **Unsubmit** returns the register to its previous state; saving a posted document back as a draft does the same.

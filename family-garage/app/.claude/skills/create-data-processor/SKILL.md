@@ -59,6 +59,12 @@ isn't obvious from its name/caption alone — including an uncaptioned result fi
 read independently of `[Caption]` (`reference.md` §1). This is what the MCP server's `describe_entity_type`/
 `list_entity_types` tools surface to an AI agent, `[Caption]` is only a UI label, not an explanation.
 
+**Does it change data clients keep cached?** If running it rewrites reference data that client-cached handlers
+(`[KandraHandler(CacheSeconds = n)]`) or dictionary lookups hold, such as dictionary rows from an import or company constants
+from a settings form, add `[InvalidatesClientCache]` (`Kandra.Attributes.Application`) to the input Dto, next to
+`[KandraDataProcessorForm]`. The client that ran it then drops its whole cache. Writing a constant that is itself marked
+already does this; mark the processor too when it writes anything else cached clients read.
+
 ## 2. Behavior (`{Config}.Application/DataProcessors/{Name}.cs`)
 
 Copy `data/Application.cs`, fill in placeholders. Everyday services (`IDocumentCrudService<TDto,TQueryDto>`,

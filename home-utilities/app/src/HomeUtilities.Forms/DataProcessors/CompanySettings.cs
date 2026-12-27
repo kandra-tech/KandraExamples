@@ -16,6 +16,7 @@ namespace HomeUtilities.Forms.DataProcessors;
 /// extend-company-settings skill.
 /// </summary>
 [KandraDataProcessorForm(Name = "CompanySettings", ValidatorType = typeof(CompanySettingsValidator), ResultDtoType = typeof(CompanySettingsResult))]
+[InvalidatesClientCache] // rewrites the company constants client-cached handler responses may read
 [ExecuteFormTitle("CompanySettings")]
 [FormSection("CompanySettings_Identity", Order = 0)]
 [FormSection("CompanySettings_Printing", Order = 1)]

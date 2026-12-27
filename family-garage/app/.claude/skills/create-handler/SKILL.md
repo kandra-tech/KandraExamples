@@ -64,6 +64,15 @@ public sealed class {Name}Handler : IHandler<{Name}RequestDto, {Name}ResponseDto
   (the price lookup), omit it: the base `[Authorize]` on every handler controller still applies.
 - If a direction genuinely carries no payload, use `Kandra.Forms.Handlers.EmptyHandlerDto` instead of inventing an empty
   class.
+- `CacheSeconds = n` on `[KandraHandler]` makes the client keep the response to an equal request for `n` seconds (equal =
+  the same request JSON); concurrent equal calls share one request. Use it only for a read-only handler whose answer depends on
+  nothing but the request and on reference data: dictionary rows, the company's constants. Never for "now", the caller, or
+  data documents change (prices from a price list, stock balances). The client drops cached responses when any dictionary is
+  saved on it, on sign-in and company switch, and when the server sends `X-Kandra-Invalidate-Cache`: mark a constant the
+  handler reads with `[InvalidatesClientCache]` (`Kandra.Attributes.Application`) so writing it does that; a data processor
+  that rewrites such data (an import, a settings form) gets the same attribute on its `[KandraDataProcessorForm]` Dto. Other users see a change once the entry
+  expires, so pick `n` accordingly (300-600 suits reference data). The behavior must not mutate a cached response: every
+  caller gets the same instance.
 
 ## 2. Behavior (`{Config}.Application/Handlers/{Name}.cs`)
 

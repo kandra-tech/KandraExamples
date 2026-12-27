@@ -90,6 +90,12 @@ why if you skip one):
   exact codes) if `Name`/`TypeId` aren't resolvable as compile-time constants, or if the parameterless
   constructor is missing — you'll know immediately if something's off.
 
+**Does a client-cached handler read it?** A handler declared with `[KandraHandler(CacheSeconds = n)]` keeps its responses on the
+client (see `create-handler`). If such a handler reads this constant, add `[InvalidatesClientCache]` (`Kandra.Attributes.Application`)
+next to `[KandraConstant]`: saving or deleting a value, from the constants page, a data processor or an import, then tells the client
+that sent the request to drop its cache. Without it, a changed value shows on that client only when the cached response expires.
+Other users always wait for the expiry. A constant no cached handler reads needs no mark.
+
 ## 3. Nothing else to register by hand
 
 `[KandraConstant]`-attributed classes in `{Config}.Application` are discovered by `Kandra.Generators.Constants`
