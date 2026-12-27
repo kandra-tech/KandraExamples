@@ -174,6 +174,16 @@ populates the expected value(s), and confirm the empty/no-op guard paths clear s
 (check network requests). If `[PermissionsFrom]` is present, also confirm an unauthorized caller is rejected -
 `HandlerControllerBase`'s base `[Authorize]` and the `[PermissionsFrom]` check are separate and both apply.
 
+## A handler called from a form button
+
+A form button (`[FormAction]`, see `create-ui-behavior`, "Action buttons") can call a remote handler the same way a field
+edit does: the behavior method injects `IHandlerApiClient<TIn,TOut>`, fills the request from `Record` (or a line), calls
+`HandleAsync` and applies the response.
+
+**UI only.** Only a person pressing the button calls the handler this way. REST API, API-key callers, MCP / AI assistants
+and imports never trigger it. A document saved by any of them goes past this handler, so a
+rule that must always hold belongs in the server behavior or the validator, not in the button or its handler.
+
 ## Pick handlers: the server returns candidates, the user chooses
 
 Some handlers do not compute one value to apply - they list what the user may choose from (a counterparty's bank accounts, the unpaid

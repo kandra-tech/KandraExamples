@@ -1,6 +1,6 @@
 ---
 name: extend-company-settings
-description: Add a company detail (tax code, address, phone, website, bank requisites, a second logo) to the Company settings form and the letterhead that print forms show. A fresh configuration ships only CompanyName and CompanyLogo; use this when a print form, a document header or a spec needs more company data than that.
+description: Add a company detail (tax code, address, phone, website, bank requisites, a second logo) to the Company settings form, the letterhead that print forms show and the first-run wizard, or add a wizard step that picks a kind of company (setup presets). A fresh configuration ships only CompanyName and CompanyLogo; use this when a print form, a document header or a spec needs more company data than that.
 ---
 
 # Extending the company settings
@@ -48,7 +48,35 @@ document's date.
 7. **Test**: extend `LetterheadTests.WithTheCompanyConstantsSet...`: set the constant with `IConstantsManageService.SetAsync`
    and assert the letterhead line contains it (`data/Test.cs`). A document dated before the constant's `from` date still
    prints without it.
-8. `UPDATE_IMPORT_SCHEMA=1 dotnet test` (the new constant and field are part of the import schema), then build.
+8. **First-run wizard** (when every new company must enter it): add `Company{Detail}Constant.Name` to
+   `{Config}.Application/Seeding/{Config}SetupConstants.cs`. See "The first-run wizard" below.
+9. `UPDATE_IMPORT_SCHEMA=1 dotnet test` (the new constant and field are part of the import schema), then build.
+
+## The first-run wizard
+
+On a fresh installation the wizard asks for the administrator's password, a real company or demo data, the company and the
+license. The configuration shapes two of its steps; both only write ordinary constants, valid from 2000-01-01:
+
+- **The Company step** asks for the constants named by `{Config}SetupConstants` (`ISetupConstantsProvider`), in that order. The
+  template asks for the company name. The field's label is the
+  resx key equal to the constant's name. Keep the list short: only what documents need from day one. A name that is not a constant is
+  caught by `SetupWizardTests`.
+- **Setup presets** (`ISetupPresetProvider`, none in the template): a step of its own before the Company step, with one card per
+  choice, where a card fills several constants at once. Use it for a real fork between kinds of company (a tax regime, a retail
+  or a service business), not for one value the Company step can ask. Copy `data/SetupPresets.cs`, register it as a singleton,
+  add its caption keys. The host checks every preset against the constants when it starts and stops on a wrong name or type.
+
+What a preset leaves behind is its **constants**, and that is all the program may read:
+
+- Behaviors and reports read the constants as of the document's date. They never ask which card was picked, and never compare its
+  code: the user can change any of the values later, and the card says nothing about today.
+- When several places ask the same question of the values ("does this company charge VAT?"), answer it in one property next to the
+  constant's value type, not with the same comparison in each document.
+- A screen that does not fit a kind of company is left out of a **menu slice** (`add-interface-node`), or stays and explains itself
+  with a `[ReportNotice]` (`create-report`). A preset does not hide anything and is not a permission.
+
+An unattended installation answers both from its settings: `Kandra__Setup__Organisation__CompanyName`,
+`Kandra__Setup__Presets__{GroupKey}={Code}`. A value given for the organisation wins over the one a preset writes.
 
 ## Things to know
 

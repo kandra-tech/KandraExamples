@@ -164,7 +164,8 @@ Print forms and the letterhead read the company's own details as **constants**, 
 date** (`constants.GetAsync<CompanyNameConstant>(document.Date, ct)`), so a reprint of an old document shows the
 details it had then; the frame provider and the configuration's party service do the reading, a print form never
 does. A new requisite (a VAT number, a website) is an ordinary string constant plus a field on the `CompanySettings`
-data processor and a line in the frame provider; see `create-print-form` (the letterhead section).
+data processor and a line in the frame provider; see `create-print-form` (the letterhead section). To have the first-run wizard
+ask for a constant, or fill several from one choice, see `extend-company-settings` ("The first-run wizard").
 
 A **file-valued constant** (the logo) is a blob reference: `Constant<Guid?>(null)`, as `CompanyLogoConstant`. Don't
 let anyone edit it on the Constants admin page: it shows the raw JSON (`{"Value": "<guid>"}`), and a hand-typed id

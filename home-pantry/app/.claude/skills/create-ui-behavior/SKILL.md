@@ -95,6 +95,38 @@ public sealed class WaybillUiBehavior(ItemInfoCache items, LinePrices prices) : 
   `KANDRAUI027` (no such method on the behavior), `KANDRAUI028` (wrong signature - the message lists the accepted
   shapes), `KANDRAUI029` (invalid behavior type), `KANDRAUI030` (warning: `[UiBehavior]` on a line Dto, ignored).
 
+### Action buttons: `[FormAction]`
+
+`[FormAction]` puts a named button on the form: in the header (on the Dto class) or in a table part's toolbar (on a `[TablePart]` or `Lines` property). Use it for a step the user asks for ("fill the lines from prices", "recalculate the taxes"). Use `[OnChange]` when the result should follow each edit, and `[OnClick]` for the icon at the end of one field.
+
+**UI only.** A button runs only when a person presses it on the form. The REST API, API-key callers, MCP / AI assistants and imports never run it, and they get no button. A rule that must always hold goes into the server behavior (`OnBeforeSaveAsync`, `OnSubmitAsync`) or the validator.
+
+| Attribute | Placed on | Method shape |
+|---|---|---|
+| `[FormAction(nameof(B.M), "Caption", Icon = "...", Tooltip = "Key", Visible = nameof(B.V), Enabled = nameof(B.E), Order = 0)]` | the Dto class (header button) or a `[TablePart]`/`Lines` property (table-part toolbar button) | `M()`: `public void`, `Task` or `ValueTask`, no row parameter, optional trailing `CancellationToken`. It acts on the whole form or part. `V()` and `E()`: synchronous `public bool` methods with no parameters |
+
+- `caption` is a resx key and always shows as the button text. `Icon` is a `MudBlazor.Icons.Material.Filled` member name (default `Bolt`). `Tooltip` is a resx key. `Enabled = false` shows the button greyed out; `Visible = false` hides it. `Order` sorts ascending; ties keep declaration order.
+- A form may carry several `[FormAction]` attributes. Save and Submit are disabled while an action runs, and only one action runs at a time.
+- A server error from the call (an HTTP or API error) shows an alert and keeps what the user typed. Other exceptions go to the error boundary.
+- Not shown on a read-only (View) form. A button that calls a server handler is covered in [`create-handler`](../create-handler/SKILL.md).
+- Diagnostic `KANDRAUI046`: `[FormAction]` on a property that is not a table part, on a line Dto, or on a Dto kind without action buttons (report, data processor, dashboard, constant).
+
+```csharp
+[UiBehavior(typeof(WaybillUiBehavior))]
+[FormAction(nameof(WaybillUiBehavior.OnRecalcPrices), "RecalcPrices", Icon = "Calculate",
+    Enabled = nameof(WaybillUiBehavior.HasLines))]
+public class WaybillDto : DocumentDto
+{
+    [FormAction(nameof(WaybillUiBehavior.OnFillPrices), "FillPrices", Icon = "Calculate")]
+    public ICollection<WaybillLineDto> Lines { get; set; } = [];
+}
+
+// in WaybillUiBehavior
+public bool HasLines() => Record.Lines.Count > 0;
+public async Task OnRecalcPrices(CancellationToken ct) { /* call the handler, apply to Record.Lines, recompute totals */ }
+public async Task OnFillPrices(CancellationToken ct) { /* call the handler, write prices into Record.Lines */ }
+```
+
 ## 3. Lifecycle hooks (virtual methods, not attributes)
 
 Override on the kind's base class:
