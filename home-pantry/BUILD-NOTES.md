@@ -160,3 +160,4 @@ The review by Gemini Argon 4 listed its fixes; in short:
 - 2026-12-20: moved to Kandra Core 0.8.1 and template 1.3.19 (skills from the template). Migrations were rebuilt: the template's `Initial` plus one migration for this application's own tables, so a database made by an earlier version has to be recreated.
 - 2026-12-24: moved to Kandra Core 0.8.9 and template 1.3.20. Migrations were rebuilt again the same way (the template's `Initial` plus one for this application's own tables), so a database made by an earlier version has to be recreated.
 - 2026-12-27: moved to Kandra Core 0.8.25 (skills from template 1.3.21). No new migration is needed: a database made by the previous version continues as it is. All skills now match that template.
+- 2027-01-01: moved to Kandra Core 0.8.29. No new migration is needed: a database made by the previous version continues as it is.
